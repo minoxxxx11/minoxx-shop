@@ -1,0 +1,405 @@
+(()=>{
+document.body.insertAdjacentHTML('afterbegin',`<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="logo" role="img" aria-label="MINOX"></span><span>MINOX<small>DIGITAL STORE</small></span></a>
+    <nav class="links" id="links"></nav>
+    <div class="tools">
+      <div class="lang" id="langs" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></div>
+      <button class="ib" id="themeBtn" type="button" aria-label="Theme"></button>
+    </div>
+  </div>
+</header>`);
+document.body.insertAdjacentHTML('beforeend',`<footer id="contact">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="index.html"><span class="logo" role="img" aria-label="MINOX"></span><span>MINOX<small>DIGITAL STORE</small></span></a>
+        <p data-k="foot"></p>
+      </div>
+      <div>
+        <div class="fh" data-k="support"></div>
+        <a class="num" id="waLink" target="_blank" rel="noopener"></a>
+        <div class="fh fh2" data-k="resT"></div>
+        <a class="num" id="mailLink"></a>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> MINOX. <span data-k="rights"></span></span><span id="visits" hidden></span></div>
+  </div>
+</footer>
+<button class="bot-fab" id="botFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></button>
+<section class="bot" id="bot" hidden>
+  <div class="bot-h"><b id="botT"></b><button type="button" id="botX" aria-label="Close">×</button></div>
+  <div class="bot-m" id="botM" aria-live="polite"></div>
+  <div class="bot-q" id="botQ"></div>
+  <form class="bot-f" id="botF"><input id="botI" autocomplete="off"><button class="btn solid" type="submit" id="botS"></button></form>
+</section>
+`);
+const WA='213696087767', WA_SHOW='+213 696 087 767', MAIL='a2x4i.collab@gmail.com';
+
+// Real visitor counter (shared by everyone), stored in your own Firebase Realtime Database.
+// The database URL comes from config.js (db). It also powers order IDs, the support bot and tickets.
+// While this is empty, the counter stays hidden. No fake number is ever shown.
+const COUNTER_DB=((window.MINOX_CFG&&window.MINOX_CFG.db)||'').replace(/\/$/,'');
+let visitCount=null;
+function showVisits(){
+  const el=document.getElementById('visits');
+  if(visitCount===null){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent=T[lang].visitors.replace('{n}',visitCount.toLocaleString(lang==='fr'?'fr-FR':'en-US'));
+}
+async function visits(){
+  if(!COUNTER_DB)return;
+  try{
+    const url=COUNTER_DB.replace(/\/$/,'')+'/visits.json';
+    let seen; try{seen=localStorage.getItem('mx-counted')}catch(e){seen='x'}   // no storage: read only, never double count
+    if(!seen&&!/[?&]preview\b/.test(location.search)){
+      const r=await fetch(url+'?x-http-method-override=PUT',{method:'POST',body:JSON.stringify({'.sv':{increment:1}})});
+      if(r.ok){try{localStorage.setItem('mx-counted','1')}catch(e){}}
+    }
+    const n=await (await fetch(url)).json();
+    if(typeof n==='number'){visitCount=n;showVisits()}
+  }catch(e){}
+}
+
+const T={
+ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية',
+ nav:['الرئيسية','المنتجات','أسئلة شائعة','تواصل'],
+ t1:'منتجات رقمية مضمونة،',t2:'تُسلَّم في دقائق.',
+ lede:'اشتراكات وتطبيقات بريميوم وخدمات التواصل الاجتماعي — مُتحقَّق منها، بأسعار عادلة، والتأكيد يتم على واتساب.',
+ cta1:'تصفّح المنتجات',cta2:'كيف يتم الطلب',
+ shop:'المنتجات',shopSub:'كل المنتجات رقمية. لا شحن ولا انتظار.',search:'ابحث عن منتج',all:'الكل',
+ cats:{streaming:'اشتراكات البث',ai:'أدوات وتصميم',social:'التواصل الاجتماعي',gaming:'الألعاب'},
+ plan:'المدة',order:'اطلب عبر واتساب',ask:'السعر على واتساب',cur:'دج',sold:'نفد المخزون',
+ empty:'لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».',
+ howT:'ثلاث خطوات وبدون تسجيل',
+ steps:[['اختر المنتج','اضغط «اطلب عبر واتساب» على المنتج الذي يناسبك.'],['أرسل الطلب','تفتح محادثة واتساب جاهزة برسالة الطلب. أضف اسمك فقط.'],['ادفع واستلم','نرسل لك طرق الدفع، وبعد التأكيد يصلك المنتج.']],
+ faqT:'أسئلة شائعة',
+ faq:[['كم يستغرق التسليم؟','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['كيف أدفع؟','بعد إرسال طلبك على واتساب نرسل لك طرق الدفع المتاحة وتفاصيل الحساب.'],['هل أحتاج إلى حساب؟','لا. لا تسجيل ولا كلمة مرور، والطلب كله عبر واتساب.'],['ماذا أكتب في الطلب؟','اسمك، وبريدك أو معرّف اللاعب إن كان المنتج يحتاجه، ثم أرسل إيصال الدفع في نفس المحادثة.']],
+ foot:'متجر منتجات رقمية. الطلب والتأكيد على واتساب.',support:'الدعم على واتساب',rights:'جميع الحقوق محفوظة.',visitors:'عدد الزوار: {n}',
+ aboutT:'ما هو MINOX؟',aboutP:'متجر منتجات رقمية: اشتراكات وتطبيقات بريميوم وخدمات للتواصل الاجتماعي، بأسعار عادلة وتسليم سريع. كل شيء يتم على واتساب، بدون تسجيل ولا كلمة مرور.',
+ ab:[['تسليم سريع','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['طلب بسيط','اضغط على المنتج وأكمل الطلب على واتساب. بدون حساب.'],['تتبّع ودعم','لكل طلب رقم تتبّع، وإذا حدثت مشكلة افتح تذكرة من المساعد.']],
+ faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',
+ msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب'},
+ resT:'للجملة والموزّعين',resD:'هل تريد شراء كميات أو العمل معنا كموزّع؟ راسلنا عبر البريد الإلكتروني وسنرد عليك بالتفاصيل.',mailSubj:'MINOX — طلب كميات / موزّع'},
+en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
+ nav:['Home','Products','FAQ','Contact'],
+ t1:'Guaranteed digital products,',t2:'delivered in minutes.',
+ lede:'Subscriptions, premium apps and social media services — verified, fairly priced, confirmed on WhatsApp.',
+ cta1:'Browse products',cta2:'How ordering works',
+ shop:'Products',shopSub:'Everything is digital. No shipping, no waiting.',search:'Search products',all:'All',
+ cats:{streaming:'Streaming',ai:'Tools and design',social:'Social media',gaming:'Gaming'},
+ plan:'Duration',order:'Order on WhatsApp',ask:'Ask for price on WhatsApp',cur:'DA',sold:'Sold out',
+ empty:'No results. Try another word or pick “All”.',
+ howT:'Three steps, no sign-up',
+ steps:[['Pick a product','Tap “Order on WhatsApp” on the product you want.'],['Send the order','A WhatsApp chat opens with your order already written. Just add your name.'],['Pay and receive','We send the payment options, and the product arrives once it is confirmed.']],
+ faqT:'Good to know',
+ faq:[['How fast is delivery?','Average delivery is under 30 minutes after payment is confirmed.'],['How do I pay?','After you send your order on WhatsApp, we reply with the available payment options and account details.'],['Do I need an account?','No. No sign-up and no password. The whole order happens on WhatsApp.'],['What should I include in the order?','Your name, plus your email or player ID if the product needs it. Then send the payment receipt in the same chat.']],
+ foot:'A digital products store. Orders and confirmation on WhatsApp.',support:'WhatsApp support',rights:'All rights reserved.',visitors:'{n} visitors',
+ aboutT:'What is MINOX?',aboutP:'A digital products store: subscriptions, premium apps and social media services at fair prices with fast delivery. Everything happens on WhatsApp, with no sign-up and no password.',
+ ab:[['Fast delivery','Average delivery is under 30 minutes after payment is confirmed.'],['Simple ordering','Tap a product and finish the order on WhatsApp. No account needed.'],['Tracking and support','Every order has a tracking ID, and if something goes wrong you can open a ticket from the assistant.']],
+ faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',
+ msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID'},
+ resT:'Bulk orders and resellers',resD:'Want to buy in quantity or work with us as a reseller? Email us and we will reply with the details.',mailSubj:'MINOX — Bulk order / reseller'},
+fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
+ nav:['Accueil','Produits','FAQ','Contact'],
+ t1:'Produits numériques garantis,',t2:'livrés en quelques minutes.',
+ lede:'Abonnements, applications premium et services pour réseaux sociaux — vérifiés, à prix justes, confirmés sur WhatsApp.',
+ cta1:'Voir les produits',cta2:'Comment commander',
+ shop:'Produits',shopSub:'Tout est numérique. Pas de livraison, pas d’attente.',search:'Rechercher un produit',all:'Tout',
+ cats:{streaming:'Streaming',ai:'Outils et design',social:'Réseaux sociaux',gaming:'Jeux'},
+ plan:'Durée',order:'Commander sur WhatsApp',ask:'Prix sur WhatsApp',cur:'DA',sold:'Épuisé',
+ empty:'Aucun résultat. Essayez un autre mot ou choisissez «\u00a0Tout\u00a0».',
+ howT:'Trois étapes, sans inscription',
+ steps:[['Choisissez un produit','Appuyez sur «\u00a0Commander sur WhatsApp\u00a0» sur le produit voulu.'],['Envoyez la commande','Une discussion WhatsApp s’ouvre avec votre commande déjà rédigée. Ajoutez simplement votre nom.'],['Payez et recevez','Nous vous envoyons les moyens de paiement, puis le produit arrive après confirmation.']],
+ resT:'Gros volumes et revendeurs',resD:'Vous voulez acheter en quantité ou travailler avec nous comme revendeur\u00a0? Écrivez-nous par e-mail et nous vous répondrons avec les détails.',mailSubj:'MINOX — Commande en gros / revendeur',
+ faqT:'Bon à savoir',
+ faq:[['Quelle est la vitesse de livraison\u00a0?','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Comment payer\u00a0?','Après l’envoi de votre commande sur WhatsApp, nous vous répondons avec les moyens de paiement disponibles et les coordonnées du compte.'],['Faut-il un compte\u00a0?','Non. Ni inscription ni mot de passe\u00a0: toute la commande se fait sur WhatsApp.'],['Que mettre dans la commande\u00a0?','Votre nom, plus votre e-mail ou votre identifiant de joueur si le produit l’exige. Envoyez ensuite le reçu de paiement dans la même discussion.']],
+ foot:'Une boutique de produits numériques. Commandes et confirmation sur WhatsApp.',support:'Support WhatsApp',rights:'Tous droits réservés.',visitors:'{n} visiteurs',
+ aboutT:'Qu’est-ce que MINOX\u00a0?',aboutP:'Une boutique de produits numériques\u00a0: abonnements, applications premium et services pour réseaux sociaux, à prix justes et livrés rapidement. Tout se passe sur WhatsApp, sans inscription ni mot de passe.',
+ ab:[['Livraison rapide','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Commande simple','Appuyez sur un produit et terminez la commande sur WhatsApp. Aucun compte requis.'],['Suivi et support','Chaque commande a un numéro de suivi, et en cas de problème vous pouvez ouvrir un ticket depuis l’assistant.']],
+ faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',
+ msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande'}}
+};
+
+let P=window.MINOX_PRODUCTS||[];
+if(/[?&]preview\b/.test(location.search)){try{const d=JSON.parse(localStorage.getItem('mx-admin-draft'));if(d&&d.base===JSON.stringify(P)&&Array.isArray(d.list))P=d.list}catch(e){}}
+
+// Elements that live on another page are missing here; this stand-in swallows reads and writes.
+const NOEL=new Proxy(function(){},{get:(t,k)=>k==='dataset'?{}:NOEL,set:()=>true,apply:()=>NOEL});
+const $=s=>document.querySelector(s)||NOEL;
+const PAGE=document.body.dataset.page||'home';
+const norm=x=>x.replace(/\.html$/,'')||'index';
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+let lang=['ar','en','fr'].includes(store('mx-lang'))?store('mx-lang'):'ar', theme=store('mx-theme')==='light'?'light':'dark', cat='all', q='';
+
+const lbl=x=>lang==='en'?(x.e||x.a):lang==='fr'?(x.f||x.e||x.a):(x.a||x.e);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString(lang==='fr'?'fr-FR':'en-US')+' '+T[lang].cur;
+
+// Image order: local file (img) -> brand icon from the site (dom) -> initials.
+const fav=d=>'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128';
+window.imgErr=im=>{const d=im.dataset;if(d.d&&!d.s){d.s=1;im.classList.add('ico');im.src=fav(d.d)}else im.replaceWith(d.t)};
+
+function grid(){
+  const t=T[lang], s=q.trim().toLowerCase();
+  const L=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(s));
+  $('#empty').hidden=L.length>0;
+  $('#grid').innerHTML=L.map(p=>{
+    const i=P.indexOf(p);
+    const has=p.plans&&p.plans.length;
+    const nt=p.note?(p.note[lang]||p.note.e||p.note.a):'';
+    const sel=has?`<select class="sel" aria-label="${t.plan}">${p.plans.map((x,j)=>`<option value="${j}">${esc(lbl(x))}</option>`).join('')}</select>`:'';
+    const ini=p.n.slice(0,2).toUpperCase();
+    const ph=(p.img||p.dom)?`<img src="${esc(p.img||fav(p.dom))}" class="${p.img?'':'ico'}" data-d="${esc(p.dom||'')}" data-s="${p.img?'':'1'}" data-t="${esc(ini)}" alt="" loading="lazy" onerror="imgErr(this)">`:esc(ini);
+    const btn=p.off?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.order}</button>`;
+    return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${t.cats[p.c]||''}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
+  }).join('');
+}
+
+function render(){
+  const t=T[lang], d=document.documentElement;
+  d.lang=lang; d.dir=t.dir; d.dataset.theme=theme; document.title=PAGE==='home'?t.title:t.nav[PAGE==='products'?1:2]+' — MINOX';
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
+  $('#q').placeholder=t.search;
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('#mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.mailSubj);
+  showVisits();
+  botLabels();
+  $('#themeBtn').textContent=theme==='dark'?'☀':'☾';
+  const cur=norm(location.pathname.split('/').pop());
+  $('#links').innerHTML=['index.html','products.html','faq.html','#contact'].map((h,i)=>`<a href="${h}"${norm(h)===cur?' aria-current="page"':''}>${t.nav[i]}</a>`).join('');
+  $('#chips').innerHTML=['all',...Object.keys(t.cats)].map(k=>`<button type="button" class="chip${k===cat?' on':''}" data-c="${k}">${k==='all'?t.all:t.cats[k]}</button>`).join('');
+  $('#about3').innerHTML=t.ab.map(a=>`<div class="step"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+  $('#steps').innerHTML=t.steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  $('#faqList').innerHTML=t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+  grid();
+}
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;render()});
+$('#q').addEventListener('input',e=>{q=e.target.value;grid()});
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;store('mx-lang',lang);render()});
+$('#themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';store('mx-theme',theme);render()});
+
+$('#grid').addEventListener('change',e=>{
+  if(!e.target.matches('.sel'))return;
+  const c=e.target.closest('.card'), p=P[c.dataset.i];
+  c.querySelector('.pr').textContent=money(p.plans[e.target.value].p);
+});
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const c=b.closest('.card'), p=P[c.dataset.i], s=c.querySelector('.sel'), m=T[lang].msg;
+  const x=p.plans&&p.plans.length?p.plans[s.value]:null;
+  const oid=rid('MNX');   // every order gets a tracking ID
+  const o={p:p.n,s:'new'};
+  if(x){o.l={a:x.a,e:x.e,f:x.f};o.n=x.p}else if(p.price)o.n=p.price;
+  saveRec('orders',oid,o).catch(()=>{});
+  let text=`${m.h}\n${m.id}: ${oid}\n${m.p}: ${p.n}`;
+  if(x)text+=`\n${m.pl}: ${lbl(x)}\n${m.pr}: ${money(x.p)}`;else if(p.price)text+=`\n${m.pr}: ${money(p.price)}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+});
+
+$('#waLink').href='https://wa.me/'+WA;
+$('#faqWa').href='https://wa.me/'+WA;
+$('#waLink').textContent=WA_SHOW;
+$('#mailBtn').textContent=MAIL;
+$('#mailLink').textContent=MAIL;$('#mailLink').href='mailto:'+MAIL;
+$('#yr').textContent=new Date().getFullYear();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ===== Support bot: rule based (no external AI), order lookup + problem tickets ===== */
+const S={
+ title:['مساعد MINOX','MINOX Assistant','Assistant MINOX'],
+ hi:['مرحبًا! أنا مساعد MINOX. أتتبّع طلبك، أفتح تذكرة لمشكلة أو تعويض، وأعطيك الأسعار.','Hi! I am the MINOX assistant. I can track your order, open a ticket for a problem or compensation, and give you prices.','Bonjour\u00a0! Je suis l’assistant MINOX. Je peux suivre votre commande, ouvrir un ticket pour un problème ou une indemnisation, et vous donner les tarifs.'],
+ help:['كيف أساعدك؟','How can I help?','Comment puis-je vous aider\u00a0?'],
+ qTrack:['تتبّع طلبي','Track my order','Suivre ma commande'],
+ qReport:['الإبلاغ عن مشكلة','Report a problem','Signaler un problème'],
+ qPrices:['الأسعار','Prices','Tarifs'],
+ qTicket:['تتبّع تذكرة','Track a ticket','Suivre un ticket'],
+ qWa:['واتساب','WhatsApp','WhatsApp'],
+ qMenu:['القائمة','Menu','Menu'],
+ qNoId:['ليس لدي رقم','I have no ID','Je n’ai pas de numéro'],
+ qSend:['إرسال على واتساب','Send on WhatsApp','Envoyer sur WhatsApp'],
+ askOrder:['أرسل رقم طلبك، مثل MNX-AB12CD34.','Send your order ID, like MNX-AB12CD34.','Envoyez votre numéro de commande, par exemple MNX-AB12CD34.'],
+ askOrder2:['أرسل رقم طلبك لنربط التذكرة به، أو اضغط «ليس لدي رقم».','Send your order ID so we can link the ticket to it, or tap “I have no ID”.','Envoyez votre numéro de commande pour y lier le ticket, ou appuyez sur «\u00a0Je n’ai pas de numéro\u00a0».'],
+ askTicket:['أرسل رقم تذكرتك، مثل TK-AB12CD34.','Send your ticket ID, like TK-AB12CD34.','Envoyez votre numéro de ticket, par exemple TK-AB12CD34.'],
+ badId:['هذا ليس رقمًا صحيحًا. الشكل: MNX-XXXXXXXX','That is not a valid ID. Format: MNX-XXXXXXXX','Ce numéro n’est pas valide. Format\u00a0: MNX-XXXXXXXX'],
+ notFound:['لم أجد هذا الرقم على هذا الجهاز. تأكد منه، وإذا طلبت من جهاز آخر أرسل الرقم لنا على واتساب.','I could not find that ID on this device. Check it, and if you ordered from another device, send the ID to us on WhatsApp.','Numéro introuvable sur cet appareil. Vérifiez-le, et si vous avez commandé depuis un autre appareil, envoyez-nous le numéro sur WhatsApp.'],
+ noDb:['هذه الخدمة غير متاحة الآن. راسلنا على واتساب.','This service is not available right now. Message us on WhatsApp.','Ce service n’est pas disponible pour le moment. Écrivez-nous sur WhatsApp.'],
+ askType:['ما نوع المشكلة؟','What kind of problem is it?','Quel type de problème\u00a0?'],
+ askMsg:['اشرح لنا ما حدث باختصار.','Tell us briefly what happened.','Expliquez-nous brièvement ce qui s’est passé.'],
+ short:['اكتب وصفًا أطول قليلًا.','Please write a bit more.','Écrivez un peu plus, s’il vous plaît.'],
+ fail:['تعذّر إرسال التذكرة. حاول لاحقًا أو راسلنا على واتساب.','The ticket could not be sent. Try again later or message us on WhatsApp.','Le ticket n’a pas pu être envoyé. Réessayez plus tard ou écrivez-nous sur WhatsApp.'],
+ done:['تم إرسال تذكرتك ✅','Your ticket was submitted ✅','Votre ticket a été envoyé ✅'],
+ keep:['احتفظ برقم التذكرة وأرسله لنا على واتساب لنردّ أسرع.','Keep the ticket ID and send it to us on WhatsApp so we reply faster.','Gardez le numéro du ticket et envoyez-le-nous sur WhatsApp pour une réponse plus rapide.'],
+ askProd:['اختر منتجًا لأعطيك أسعاره.','Pick a product and I will show its prices.','Choisissez un produit pour voir ses tarifs.'],
+ fallback:['لم أفهم تمامًا. اختر من الأزرار أو اكتب رقم طلبك أو تذكرتك.','I did not quite get that. Use the buttons, or type your order or ticket ID.','Je n’ai pas bien compris. Utilisez les boutons ou tapez votre numéro de commande ou de ticket.'],
+ ph:['اكتب رسالتك…','Type your message…','Écrivez votre message…'],
+ send:['إرسال','Send','Envoyer'],
+ lID:['رقم الطلب','Order ID','N° de commande'], lTk:['رقم التذكرة','Ticket ID','N° de ticket'],
+ lP:['المنتج','Product','Produit'], lPl:['الخطة','Plan','Formule'], lPr:['السعر','Price','Prix'],
+ lD:['التاريخ','Date','Date'], lS:['حالة الطلب','Order status','Statut de la commande'], lTS:['حالة التذكرة','Ticket status','Statut du ticket'], lT:['النوع','Type','Type'],
+ lM:['التفاصيل','Details','Détails'], lR:['ردّ الفريق','Our reply','Réponse de l’équipe'], lC:['التعويض','Compensation','Indemnisation'],
+ askWant:['ماذا تريد أن نفعل؟','What would you like us to do?','Que souhaitez-vous que nous fassions\u00a0?'],
+ w_replace:['استبدال المنتج','Replace the product','Remplacer le produit'],
+ w_refund:['استرجاع المبلغ','Refund','Remboursement'],
+ w_comp:['تعويض','Compensation','Indemnisation'],
+ w_help:['مساعدة فقط','Help only','Juste de l’aide'],
+ lW:['المطلوب','Requested','Demande'],
+ confirm:['راجع تذكرتك قبل الإرسال:','Review your ticket before sending:','Vérifiez votre ticket avant l’envoi\u00a0:'],
+ qConfirm:['تأكيد وإرسال','Confirm and send','Confirmer et envoyer'],
+ qCancel:['إلغاء','Cancel','Annuler'],
+ cancelled:['تم الإلغاء.','Cancelled.','Annulé.'],
+ notFound2:['لم أجد هذا الرقم على هذا الجهاز. تأكد منه، أو تابع بدونه وسنتحقق عبر واتساب.','I could not find that ID on this device. Check it, or continue without it and we will verify on WhatsApp.','Numéro introuvable sur cet appareil. Vérifiez-le, ou continuez sans et nous vérifierons sur WhatsApp.'],
+ qNoId2:['المتابعة بدون رقم','Continue without ID','Continuer sans numéro'],
+ trackNote:['الحالة النهائية يؤكدها لك فريقنا على واتساب.','Our team confirms the final status on WhatsApp.','Notre équipe confirme le statut final sur WhatsApp.'],
+ ticketNote:['سيردّ عليك فريقنا على واتساب.','Our team will reply on WhatsApp.','Notre équipe vous répondra sur WhatsApp.'],
+ keepLocal:['أرسل التذكرة لنا على واتساب بالزر أدناه لتصلنا.','Send the ticket to us on WhatsApp with the button below so that we receive it.','Envoyez le ticket sur WhatsApp avec le bouton ci-dessous pour que nous le recevions.'],
+ ty_access:['المنتج لا يعمل / مشكل في الدخول','Not working / access problem','Ne fonctionne pas / accès'],
+ ty_late:['لم يصلني / تأخر','Not received / late','Non reçu / en retard'],
+ ty_wrong:['منتج خاطئ','Wrong product','Mauvais produit'],
+ ty_comp:['طلب تعويض أو استرجاع','Compensation or refund request','Demande d’indemnisation ou de remboursement'],
+ ty_other:['مشكلة أخرى','Other problem','Autre problème']
+};
+const ST={new:['تم إنشاء الطلب','Created','Créée'],paid:['تم الدفع','Paid','Payée'],delivered:['تم التسليم','Delivered','Livrée'],cancelled:['ملغاة','Cancelled','Annulée'],
+ open:['مفتوحة','Open','Ouvert'],review:['قيد المراجعة','Under review','En cours d’examen'],resolved:['تم الحل','Resolved','Résolu'],compensated:['تم التعويض','Compensated','Indemnisé'],rejected:['مرفوضة','Rejected','Refusé']};
+const IDX={ar:0,en:1,fr:2}, TYPES=['access','late','wrong','comp','other'], WANTS=['replace','refund','comp','help'];
+const tx=k=>S[k][IDX[lang]], stat=k=>(ST[k]||[k,k,k])[IDX[lang]];
+const dbu=p=>COUNTER_DB+'/'+p+'.json';
+const dget=async p=>{const r=await fetch(dbu(p));return r.ok?r.json():null};
+const dput=(p,b,keep)=>fetch(dbu(p)+'?x-http-method-override=PUT',{method:'POST',body:JSON.stringify(b),keepalive:!!keep});
+const rid=pre=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return pre+'-'+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>c[x%32]).join('')};
+const when=t=>t?new Date(t).toLocaleDateString(lang==='fr'?'fr-FR':'en-GB'):'';
+const B={flow:null,ctx:{},wa:'',started:false};
+
+// Orders and tickets are always saved on this device, so the bot works with no setup.
+// When config.js has a Firebase db URL they are also shared, and you can manage them in support.html.
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+async function saveRec(kind,id,obj){
+  const all=ls('mx-'+kind); all[id]={...obj,t:Date.now()};
+  try{localStorage.setItem('mx-'+kind,JSON.stringify(all))}catch(e){}
+  if(!COUNTER_DB)return false;
+  try{return (await dput(kind+'/'+id,{...obj,t:{'.sv':'timestamp'}},true)).ok}catch(e){return false}
+}
+async function loadRec(kind,id){
+  if(COUNTER_DB){try{const r=await dget(kind+'/'+id);if(r)return r}catch(e){}}
+  return ls('mx-'+kind)[id]||null;
+}
+
+const orderText=o=>[`${tx('lP')}: ${o.p}`,o.l?`${tx('lPl')}: ${lbl(o.l)}`:'',o.n?`${tx('lPr')}: ${money(o.n)}`:'',o.t?`${tx('lD')}: ${when(o.t)}`:'',`${tx('lS')}: ${stat(o.s)}`].filter(Boolean).join('\n');
+const ticketText=c=>[`${tx('lT')}: ${tx('ty_'+c.k)}`,c.w?`${tx('lW')}: ${tx('w_'+c.w)}`:'',c.o?`${tx('lID')}: ${c.o}`:'',c.os?orderText(c.os):'',`${tx('lM')}: ${c.m}`].filter(Boolean).join('\n');
+const say=(t,w)=>{const m=document.createElement('div');m.className='msg '+(w||'b');m.textContent=t;$('#botM').append(m);$('#botM').scrollTop=1e9};
+const quick=a=>{$('#botQ').innerHTML=a.map(([k,l])=>`<button type="button" class="chip" data-q="${esc(k)}">${esc(l)}</button>`).join('')};
+const menu=()=>{B.flow=null;quick([['track',tx('qTrack')],['report',tx('qReport')],['prices',tx('qPrices')],['ticket',tx('qTicket')],['wa',tx('qWa')]])};
+const menuOnly=()=>quick([['menu',tx('qMenu')]]);
+
+// Tracking: ask for the order ID, or for the ticket ID.
+const startTrack=()=>{B.flow='order';say(tx('askOrder'));menuOnly()};
+const startTicket=()=>{B.flow='ticket';say(tx('askTicket'));menuOnly()};
+// Problem report, in stages: 1 type, 2 order ID, 3 what happened, 4 what you want, 5 review and send.
+const startReport=()=>{B.ctx={};B.flow='type';say(tx('askType'));quick(TYPES.map(k=>['t:'+k,tx('ty_'+k)]).concat([['menu',tx('qMenu')]]))};
+const askRid=()=>{B.flow='rid';say(tx('askOrder2'));quick([['noid',tx('qNoId')],['menu',tx('qMenu')]])};
+const askDesc=()=>{B.flow='desc';say(tx('askMsg'))};
+const askWant=()=>{B.flow='want';say(tx('askWant'));quick(WANTS.map(k=>['w:'+k,tx('w_'+k)]))};
+const review=()=>{B.flow='confirm';say(tx('confirm')+'\n'+ticketText(B.ctx));quick([['ok',tx('qConfirm')],['cancel',tx('qCancel')]])};
+
+function priceOf(p){
+  const has=p.plans&&p.plans.length;
+  say([p.n,p.note?(p.note[lang]||p.note.e||p.note.a):'',has?p.plans.map(x=>`• ${lbl(x)} — ${money(x.p)}`).join('\n'):T[lang].ask].filter(Boolean).join('\n'));
+  quick([['wa',tx('qWa')],['prices',tx('qPrices')],['menu',tx('qMenu')]]);
+}
+async function showOrder(id){
+  const o=await loadRec('orders',id);
+  if(!o){say(tx('notFound'));return menuOnly()}
+  B.flow=null;say(`${tx('lID')}: ${id}\n`+orderText(o)+(COUNTER_DB?'':'\n\n'+tx('trackNote')));
+  quick([['report',tx('qReport')],['menu',tx('qMenu')]]);
+}
+async function showTicket(id){
+  const t=await loadRec('tickets',id);
+  if(!t){say(tx('notFound'));return menuOnly()}
+  B.flow=null;
+  let s=`${tx('lTk')}: ${id}\n${tx('lT')}: ${S['ty_'+t.k]?tx('ty_'+t.k):t.k}\n${tx('lTS')}: ${stat(t.s)}`;
+  if(t.w)s+=`\n${tx('lW')}: ${S['w_'+t.w]?tx('w_'+t.w):t.w}`;
+  if(t.o)s+=`\n${tx('lID')}: ${t.o}`;
+  if(t.os)s+='\n'+orderText(t.os);
+  s+=`\n${tx('lM')}: ${t.m}`;
+  if(t.r)s+=`\n\n${tx('lR')}: ${t.r}`;
+  if(t.c)s+=`\n${tx('lC')}: ${t.c}`;
+  if(!COUNTER_DB)s+='\n\n'+tx('ticketNote');
+  say(s);menu();
+}
+async function pickOrder(id){
+  const o=await loadRec('orders',id);
+  if(!o){say(tx('notFound2'));return quick([['noid',tx('qNoId2')],['menu',tx('qMenu')]])}
+  B.ctx.o=id;B.ctx.os=o;say(orderText(o));askDesc();
+}
+async function submit(){
+  const c=B.ctx,id=rid('TK'),body={o:c.o||'',k:c.k,w:c.w,m:c.m,s:'open'};
+  if(c.os)body.os=c.os;
+  const shared=await saveRec('tickets',id,body);
+  B.flow=null;
+  B.wa=['MINOX',`${tx('lTk')}: ${id}`,ticketText(c)].join('\n');
+  say(`${tx('done')}\n${tx('lTk')}: ${id}\n${shared?tx('keep'):tx('keepLocal')}`);
+  quick([['sendwa',tx('qSend')],['menu',tx('qMenu')]]);
+}
+function intent(text){
+  const l=text.toLowerCase(), has=(...w)=>w.some(x=>l.includes(x));
+  if(has('مشكل','تعويض','استرجاع','لا يعمل','ما يخدم','problem','problème','probleme','refund','compensat','remboursement','indemn'))return startReport();
+  if(has('تذكرة','ticket'))return startTicket();
+  if(has('تتبع','تتبّع','طلبي','طلبيتي','رقم الطلب','track','my order','order id','suivi','suivre','ma commande'))return startTrack();
+  const p=P.find(x=>{const w=x.n.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ')[0];return w&&l.includes(w)});
+  if(p)return priceOf(p);
+  if(has('سعر','أسعار','ثمن','بشحال','price','prix','tarif','combien','cost'))return act('prices');
+  say(tx('fallback'));menu();
+}
+async function handle(raw){
+  const text=raw.trim(); if(!text)return;
+  say(text,'u');$('#botQ').innerHTML='';
+  if(B.flow==='desc'){
+    if(text.length<5){say(tx('short'));return}
+    B.ctx.m=text.slice(0,800);
+    if(B.ctx.k==='comp'){B.ctx.w='comp';return review()}
+    return askWant();
+  }
+  const m=text.toUpperCase().match(/\b(MNX|TK)-[A-Z0-9]{8}\b/), id=m&&m[0];
+  if(id){
+    if(id[0]==='T')return showTicket(id);
+    return B.flow==='rid'?pickOrder(id):showOrder(id);
+  }
+  if(['order','ticket','rid'].includes(B.flow)){
+    say(tx('badId'));
+    return B.flow==='rid'?quick([['noid',tx('qNoId')],['menu',tx('qMenu')]]):menuOnly();
+  }
+  intent(text);
+}
+function act(k){
+  if(k==='menu'){say(tx('help'));return menu()}
+  if(k==='track')return startTrack();
+  if(k==='report')return startReport();
+  if(k==='ticket')return startTicket();
+  if(k==='prices'){say(tx('askProd'));return quick(P.map((p,i)=>['p:'+i,p.n]).concat([['menu',tx('qMenu')]]))}
+  if(k.startsWith('p:'))return priceOf(P[+k.slice(2)]);
+  if(k.startsWith('t:')){B.ctx={k:k.slice(2)};return askRid()}
+  if(k==='noid'){B.ctx.o='';B.ctx.os=null;return askDesc()}
+  if(k.startsWith('w:')){B.ctx.w=k.slice(2);return review()}
+  if(k==='ok')return submit();
+  if(k==='cancel'){say(tx('cancelled'));return menu()}
+}
+function botLabels(){
+  $('#botT').textContent=tx('title');$('#botI').placeholder=tx('ph');$('#botS').textContent=tx('send');$('#botFab').setAttribute('aria-label',tx('title'));
+}
+$('#botF').addEventListener('submit',e=>{e.preventDefault();const i=$('#botI'),v=i.value;i.value='';handle(v)});
+$('#botQ').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]'); if(!b)return;
+  const k=b.dataset.q;
+  if(k==='wa')return void window.open('https://wa.me/'+WA,'_blank','noopener');
+  if(k==='sendwa')return void window.open(`https://wa.me/${WA}?text=${encodeURIComponent(B.wa)}`,'_blank','noopener');
+  say(b.textContent,'u');$('#botQ').innerHTML='';act(k);
+});
+$('#botFab').addEventListener('click',()=>{
+  const b=$('#bot'); b.hidden=!b.hidden;
+  if(!b.hidden){if(!B.started){B.started=true;say(tx('hi'));menu()}$('#botI').focus()}
+});
+$('#botX').addEventListener('click',()=>{$('#bot').hidden=true});
+
+render();
+visits();
+})();

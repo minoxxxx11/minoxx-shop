@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINOX app icons</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;background:#08080A;color:#F2F2F4;padding:24px;max-width:640px;margin:auto}
+code{background:#131317;padding:2px 6px;border-radius:6px}
+.i{display:flex;align-items:center;gap:16px;margin:16px 0}
+canvas{width:96px;height:96px;border:1px solid #26262C;border-radius:12px}
+a{color:#F2F2F4}
+</style>
+</head>
+<body>
+<h1>MINOX app icons</h1>
+<p>Open this page through a local server, for example <code>python3 -m http.server</code>, from the folder that contains <code>assets/img/logo-mark.png</code>. It uses your original logo and builds the three icons below. Save each file into <code>assets/img/</code> with exactly the name shown.</p>
+<div id="out"></div>
+<script>
+const SIZES=[['icon-192.png',192],['icon-512.png',512],['apple-touch-icon.png',180]];
+const out=document.getElementById('out');
+const img=new Image();
+img.onload=()=>SIZES.forEach(([name,s])=>{
+  const c=document.createElement('canvas');c.width=c.height=s;
+  const x=c.getContext('2d');
+  x.fillStyle='#08080A';x.fillRect(0,0,s,s);
+  // draw the logo shape, then recolor it light so it reads on the dark background (same as the dark theme)
+  const t=document.createElement('canvas');t.width=t.height=s;
+  const y=t.getContext('2d');
+  const k=Math.min(s*.6/img.width,s*.6/img.height),w=img.width*k,h=img.height*k;
+  y.drawImage(img,(s-w)/2,(s-h)/2,w,h);
+  y.globalCompositeOperation='source-in';y.fillStyle='#F2F2F4';y.fillRect(0,0,s,s);
+  x.drawImage(t,0,0);
+  c.toBlob(b=>{
+    const row=document.createElement('div');row.className='i';
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.textContent='Download '+name;
+    row.append(c,a);out.append(row);
+  });
+});
+img.onerror=()=>{out.textContent='Could not load assets/img/logo-mark.png. Check the folder and use a local server.'};
+img.src='assets/img/logo-mark.png';
+</script>
+</body>
+</html>
