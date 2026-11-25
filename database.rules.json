@@ -6,19 +6,19 @@
     },
     "orders": {
       ".indexOn": ["t"],
-      ".read": "auth != null && auth.token.email === 'YOUR_EMAIL'",
+      ".read": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
       "$id": {
         ".read": true,
-        ".write": "(!data.exists() && newData.child('s').val() === 'new') || (auth != null && auth.token.email === 'YOUR_EMAIL')",
+        ".write": "(!data.exists() && newData.child('s').val() === 'new') || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
         ".validate": "newData.hasChildren(['p','t','s'])"
       }
     },
     "tickets": {
       ".indexOn": ["t"],
-      ".read": "auth != null && auth.token.email === 'YOUR_EMAIL'",
+      ".read": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
       "$id": {
         ".read": true,
-        ".write": "(!data.exists() && newData.child('s').val() === 'open') || (auth != null && auth.token.email === 'YOUR_EMAIL')",
+        ".write": "(!data.exists() && newData.child('s').val() === 'open') || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
         ".validate": "newData.hasChildren(['k','m','t','s'])",
         "m": { ".validate": "newData.isString() && newData.val().length <= 800" }
       }
