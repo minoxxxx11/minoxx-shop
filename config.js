@@ -1,10 +1,18 @@
-// Plain script (NOT a module): no import lines, no Firebase SDK snippet.
-// It only sets window.MINOX_CFG, which the site, admin.html and support.html read.
+// Plain script (NOT a module): no import lines, no Firebase SDK.
+// It only sets window.MINOX_CFG, which the storefront, admin.html and support.html read.
+// The site talks to Firebase through its REST API, so there is nothing to initialise twice.
 window.MINOX_CFG={
- // Realtime Database URL: Firebase Console > Build > Realtime Database > Data (shown at the top).
- // This is the default address for project minox-shop. If your Data tab shows a different URL
- // (for example one ending in .europe-west1.firebasedatabase.app), paste that one instead.
- db:'https://minox-shop-default-rtdb.firebaseio.com',
- // Web API key of project minox-shop (public by design; the database rules are what protect your data).
- apiKey:'AIzaSyAWNndbimqNKkf30dgCfELnTRBVOmoZs9c'
+ // Realtime Database URL (project minox-shop, region europe-west1)
+ db:'https://minox-shop-default-rtdb.europe-west1.firebasedatabase.app',
+ // Web API key. Public by design: the database rules are what protect the data.
+ apiKey:'AIzaSyAWNndbimqNKkf30dgCfELnTRBVOmoZs9c',
+ // The rest of your Firebase web config, kept here for reference (not used by the REST code).
+ firebaseConfig:{
+  authDomain:'minox-shop.firebaseapp.com',
+  projectId:'minox-shop',
+  storageBucket:'minox-shop.firebasestorage.app',
+  messagingSenderId:'64691984224',
+  appId:'1:64691984224:web:7f95df04a9704b96173005',
+  measurementId:'G-TP17W9CT4J'
+ }
 };

@@ -136,6 +136,50 @@ const lbl=x=>lang==='en'?(x.e||x.a):lang==='fr'?(x.f||x.e||x.a):(x.a||x.e);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n.toLocaleString(lang==='fr'?'fr-FR':'en-US')+' '+T[lang].cur;
 
+// ---- Live catalog: products and categories come from the Realtime Database, so the admin panel controls the store ----
+// Until the database has products (before the first import) the store keeps showing products.js.
+let CATS=null, loading=false;
+const CK='mx-catalog';
+const readCache=()=>{try{return JSON.parse(localStorage.getItem(CK))}catch(e){return null}};
+if(COUNTER_DB){const c=readCache();if(c&&c.products){P=c.products;CATS=c.cats}else{P=[];loading=true}}
+const catKeys=()=>CATS?Object.keys(CATS):Object.keys(T[lang].cats);
+const catName=k=>CATS&&CATS[k]?(lang==='en'?(CATS[k].e||CATS[k].a):lang==='fr'?(CATS[k].f||CATS[k].e||CATS[k].a):(CATS[k].a||CATS[k].e))||k:(T[lang].cats[k]||'');
+async function fetchCatalog(){
+  const [pr,cr]=await Promise.all([fetch(COUNTER_DB+'/products.json?orderBy=%22published%22&equalTo=true'),fetch(COUNTER_DB+'/categories.json')]);
+  if(!pr.ok)throw new Error('products '+pr.status);
+  const pj=(await pr.json())||{}, cj=cr.ok?((await cr.json())||{}):{};
+  const products=Object.entries(pj).map(([id,v])=>{const p={id,...v};if(p.plans&&!Array.isArray(p.plans))p.plans=Object.values(p.plans);return p}).sort((a,b)=>(a.order||0)-(b.order||0));
+  const keys=Object.keys(cj).sort((a,b)=>(cj[a].order||0)-(cj[b].order||0));
+  return {products,cats:keys.length?Object.fromEntries(keys.map(k=>[k,cj[k]])):null};
+}
+async function syncCatalog(hint){
+  if(!COUNTER_DB)return;
+  const fallback=()=>{if(loading){P=window.MINOX_PRODUCTS||[];loading=false;render()}};
+  try{
+    let v=hint;
+    if(v===undefined){const r=await fetch(COUNTER_DB+'/meta/v.json');if(!r.ok)throw new Error('meta '+r.status);v=await r.json()}
+    if(v==null)return fallback();                                  // database not set up yet: keep products.js
+    const c=readCache();
+    if(c&&c.v===v&&!loading)return;                                // nothing changed since the last visit
+    const {products,cats}=await fetchCatalog();
+    P=products;CATS=cats;loading=false;
+    try{localStorage.setItem(CK,JSON.stringify({v,products,cats}))}catch(e){}
+    render();
+  }catch(e){fallback()}                                            // offline or unreachable: keep what is on screen
+}
+// Real time: the admin bumps meta/v on every change; a server-sent-events stream tells open pages instantly.
+// If the stream is unavailable the page polls instead.
+let es=null, poll=null;
+function listen(){
+  if(!COUNTER_DB||es||poll)return;
+  if(!window.EventSource){poll=setInterval(()=>syncCatalog(),30000);return}
+  es=new EventSource(COUNTER_DB+'/meta/v.json');
+  es.addEventListener('put',e=>{let v;try{v=JSON.parse(e.data).data}catch(x){}syncCatalog(v)});
+  es.onerror=()=>{if(es&&es.readyState===2){es.close();es=null;if(!poll)poll=setInterval(()=>syncCatalog(),30000)}};
+}
+function unlisten(){if(es){es.close();es=null}if(poll){clearInterval(poll);poll=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)unlisten();else{syncCatalog();listen()}});
+
 // Image order: local file (img) -> brand icon from the site (dom) -> initials.
 const fav=d=>'https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128';
 window.imgErr=im=>{const d=im.dataset;if(d.d&&!d.s){d.s=1;im.classList.add('ico');im.src=fav(d.d)}else im.replaceWith(d.t)};
@@ -143,7 +187,7 @@ window.imgErr=im=>{const d=im.dataset;if(d.d&&!d.s){d.s=1;im.classList.add('ico'
 function grid(){
   const t=T[lang], s=q.trim().toLowerCase();
   const L=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(s));
-  $('#empty').hidden=L.length>0;
+  $('#empty').hidden=L.length>0||loading;
   $('#grid').innerHTML=L.map(p=>{
     const i=P.indexOf(p);
     const has=p.plans&&p.plans.length;
@@ -152,7 +196,7 @@ function grid(){
     const ini=p.n.slice(0,2).toUpperCase();
     const ph=(p.img||p.dom)?`<img src="${esc(p.img||fav(p.dom))}" class="${p.img?'':'ico'}" data-d="${esc(p.dom||'')}" data-s="${p.img?'':'1'}" data-t="${esc(ini)}" alt="" loading="lazy" onerror="imgErr(this)">`:esc(ini);
     const btn=p.off?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.order}</button>`;
-    return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${t.cats[p.c]||''}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
+    return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${esc(catName(p.c))}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
   }).join('');
 }
 
@@ -168,7 +212,8 @@ function render(){
   $('#themeBtn').textContent=theme==='dark'?'☀':'☾';
   const cur=norm(location.pathname.split('/').pop());
   $('#links').innerHTML=['index.html','products.html','faq.html','#contact'].map((h,i)=>`<a href="${h}"${norm(h)===cur?' aria-current="page"':''}>${t.nav[i]}</a>`).join('');
-  $('#chips').innerHTML=['all',...Object.keys(t.cats)].map(k=>`<button type="button" class="chip${k===cat?' on':''}" data-c="${k}">${k==='all'?t.all:t.cats[k]}</button>`).join('');
+  if(cat!=='all'&&!P.some(p=>p.c===cat))cat='all';
+  $('#chips').innerHTML=['all',...catKeys().filter(k=>P.some(p=>p.c===k))].map(k=>`<button type="button" class="chip${k===cat?' on':''}" data-c="${esc(k)}">${k==='all'?t.all:esc(catName(k))}</button>`).join('');
   $('#about3').innerHTML=t.ab.map(a=>`<div class="step"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
   $('#steps').innerHTML=t.steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
   $('#faqList').innerHTML=t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
@@ -402,4 +447,7 @@ $('#botX').addEventListener('click',()=>{$('#bot').hidden=true});
 
 render();
 visits();
+syncCatalog();
+listen();
+setInterval(()=>syncCatalog(),300000);   // safety net in case a live event was missed
 })();

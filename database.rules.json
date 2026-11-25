@@ -2,25 +2,170 @@
   "rules": {
     "visits": {
       ".read": true,
-      ".write": "newData.isNumber() && newData.val() === data.val() + 1"
+      ".write": "(newData.isNumber() && newData.val() === data.val() + 1) || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com' && newData.isNumber())"
+    },
+    "meta": {
+      ".read": true,
+      "v": {
+        ".write": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
+        ".validate": "newData.isNumber()"
+      }
+    },
+    "categories": {
+      ".read": true,
+      "$k": {
+        ".write": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
+        ".validate": "$k.matches(/^[a-z0-9-]{1,30}$/) && newData.hasChildren(['order'])",
+        "a": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "f": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "order": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "products": {
+      ".indexOn": [
+        "published",
+        "order"
+      ],
+      ".read": "(auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com') || (query.orderByChild === 'published' && query.equalTo === true)",
+      "$id": {
+        ".write": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
+        ".validate": "$id.matches(/^[a-z0-9-]{1,60}$/) && newData.hasChildren(['n','c','published'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "published": {
+          ".validate": "newData.isBoolean()"
+        },
+        "off": {
+          ".validate": "newData.isBoolean()"
+        },
+        "order": {
+          ".validate": "newData.isNumber()"
+        },
+        "price": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "img": {
+          ".validate": "newData.isString() && newData.val().length <= 250000"
+        },
+        "dom": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "note": {
+          "$k": {
+            ".validate": "($k === 'a' || $k === 'e' || $k === 'f') && newData.isString() && newData.val().length <= 300"
+          }
+        },
+        "plans": {
+          "$i": {
+            ".validate": "newData.hasChildren(['p'])",
+            "a": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "e": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "f": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "p": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     },
     "orders": {
-      ".indexOn": ["t"],
+      ".indexOn": [
+        "t"
+      ],
       ".read": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
       "$id": {
         ".read": true,
         ".write": "(!data.exists() && newData.child('s').val() === 'new') || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
-        ".validate": "newData.hasChildren(['p','t','s'])"
+        ".validate": "$id.matches(/^MNX-[A-Z0-9]{8}$/) && newData.hasChildren(['p','t','s'])",
+        "p": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "l": {
+          "$k": {
+            ".validate": "($k === 'a' || $k === 'e' || $k === 'f') && newData.isString() && newData.val().length <= 80"
+          }
+        },
+        "n": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "s": {
+          ".validate": "newData.isString() && (newData.val() === 'new' || newData.val() === 'paid' || newData.val() === 'delivered' || newData.val() === 'cancelled')"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "tickets": {
-      ".indexOn": ["t"],
+      ".indexOn": [
+        "t"
+      ],
       ".read": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
       "$id": {
         ".read": true,
-        ".write": "(!data.exists() && newData.child('s').val() === 'open') || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
-        ".validate": "newData.hasChildren(['k','m','t','s'])",
-        "m": { ".validate": "newData.isString() && newData.val().length <= 800" }
+        ".write": "(!data.exists() && newData.child('s').val() === 'open' && !newData.hasChild('r') && !newData.hasChild('c')) || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
+        ".validate": "$id.matches(/^TK-[A-Z0-9]{8}$/) && newData.hasChildren(['k','m','t','s'])",
+        "o": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "k": {
+          ".validate": "newData.isString() && (newData.val() === 'access' || newData.val() === 'late' || newData.val() === 'wrong' || newData.val() === 'comp' || newData.val() === 'other')"
+        },
+        "w": {
+          ".validate": "newData.isString() && (newData.val() === 'replace' || newData.val() === 'refund' || newData.val() === 'comp' || newData.val() === 'help')"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 800"
+        },
+        "s": {
+          ".validate": "newData.isString() && (newData.val() === 'open' || newData.val() === 'review' || newData.val() === 'resolved' || newData.val() === 'compensated' || newData.val() === 'rejected')"
+        },
+        "os": {
+          ".validate": "newData.hasChildren(['p'])"
+        },
+        "r": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }

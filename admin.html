@@ -49,6 +49,9 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr 96px 38px;gap:8px;margin-bottom:8px}
 .chk{display:flex;align-items:center;gap:10px;cursor:pointer}
 .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.crow{display:grid;grid-template-columns:1fr 1fr 1fr 38px;gap:8px;margin-bottom:8px}
+.pv{max-width:140px;max-height:90px;object-fit:contain;border:1px solid var(--line);border-radius:8px;padding:6px}
+.note button{vertical-align:middle}
 .box{max-width:400px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;gap:14px}
 .err{color:var(--text2);min-height:1.4em;font-size:14px}
 </style>
@@ -57,7 +60,7 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 <header>
   <div class="wrap">
     <span class="brand"><span class="logo" role="img" aria-label="MINOX"></span><span>MINOX<small>PRODUCTS ADMIN</small></span></span>
-    <span style="display:flex;gap:20px"><a href="support.html">Orders and tickets</a><button class="btn sm" id="out" type="button" hidden>Sign out</button><a href="products.html?preview" target="_blank" rel="noopener">Preview draft in the store</a></span>
+    <span style="display:flex;gap:20px"><a href="support.html">Orders and tickets</a><button class="btn sm" id="out" type="button" hidden>Sign out</button><a href="products.html" target="_blank" rel="noopener">View the store</a></span>
   </div>
 </header>
 
@@ -66,16 +69,17 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
   <div class="top">
     <h1>Products</h1>
     <div class="acts">
-      <button class="btn" id="reset" type="button">Discard draft</button>
-      <button class="btn solid" id="dl" type="button">Download products.js</button>
+      <button class="btn" id="cats" type="button">Categories</button>
+      <button class="btn" id="dl" type="button">Export backup</button>
+      <button class="btn solid" id="add" type="button">Add product</button>
     </div>
   </div>
 
-  <div class="note" id="status"></div>
+  <div class="note" id="status">Loading…</div>
 
   <div class="tw">
     <table>
-      <thead><tr><th>Product</th><th>Prices</th><th></th></tr></thead>
+      <thead><tr><th>Product</th><th>Category</th><th>Prices</th><th>Status</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -84,15 +88,50 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 <dialog id="dlg">
   <form id="f">
     <h2 id="dt">Product</h2>
+    <div class="field"><label for="fn">Name</label><input class="input" id="fn" required maxlength="80"></div>
+    <div class="field"><label for="fc">Category</label><select class="sel" id="fc"></select></div>
+    <div class="field">
+      <label>Description (shown under the name)</label>
+      <input class="input" id="dA" placeholder="Arabic" maxlength="300">
+      <input class="input" id="dE" placeholder="English" maxlength="300">
+      <input class="input" id="dF" placeholder="French" maxlength="300">
+    </div>
     <div class="field">
       <label>Plans</label>
       <div id="plans"></div>
       <div><button class="btn sm" id="addPlan" type="button">Add plan</button></div>
-      <div class="hint">Each plan is a duration or an amount with its price, for example “1 month” at 700 DA, or “1,000 followers”. Prices are in DA. Remove every plan to show “ask for price”.</div>
+      <div class="hint">Each plan is a duration or an amount with its price, for example “1 month” at 700 DA, or “1,000 followers”. Prices are in DA. Remove every plan to use a single price.</div>
     </div>
+    <div class="field"><label for="fp">Single price (DA)</label><input class="input" id="fp" type="number" min="1" step="1"><div class="hint">Used only when there are no plans. Leave empty to show “ask for price”.</div></div>
+    <div class="field">
+      <label for="fi">Image</label>
+      <input class="input" id="fi" placeholder="https://…">
+      <input type="file" id="ff" accept="image/*">
+      <img class="pv" id="fv" alt="" hidden>
+      <div><button class="btn sm" id="fx" type="button">Remove image</button></div>
+      <div class="hint">Paste a link, or choose a picture: it is shrunk and saved in the database. Without an image the store uses the brand icon, then the initials.</div>
+    </div>
+    <div class="field"><label for="fd">Brand website (for the automatic icon)</label><input class="input" id="fd" placeholder="netflix.com" maxlength="100"></div>
+    <label class="chk"><input type="checkbox" id="fo"> Sold out (still shown, cannot be ordered)</label>
+    <label class="chk"><input type="checkbox" id="fh"> Unpublished (hidden from the store)</label>
+    <div class="err" id="ferr" role="alert"></div>
     <div class="foot">
       <button class="btn" id="cancel" type="button">Cancel</button>
-      <button class="btn solid" type="submit">Save product</button>
+      <button class="btn solid" id="save" type="submit">Save product</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cdlg">
+  <form id="cf">
+    <h2>Categories</h2>
+    <div id="crows"></div>
+    <div><button class="btn sm" id="cadd" type="button">Add category</button></div>
+    <div class="hint" style="margin-top:8px">A category can be removed only when no product uses it.</div>
+    <div class="err" id="cerr" role="alert"></div>
+    <div class="foot">
+      <button class="btn" id="ccancel" type="button">Cancel</button>
+      <button class="btn solid" id="csave" type="submit">Save categories</button>
     </div>
   </form>
 </dialog>
@@ -102,30 +141,107 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 <script src="products.js"></script>
 <script>
 (()=>{
-const CATS={streaming:'Streaming',ai:'Tools and design',gift:'Gift cards',topup:'Game top-ups',software:'Software keys'};
-const KEY='mx-admin-draft';
+const A=window.MinoxAuth;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clone=o=>JSON.parse(JSON.stringify(o));
-const published=window.MINOX_PRODUCTS||[];
-const base=JSON.stringify(published);
-let list; try{const d=JSON.parse(localStorage.getItem(KEY));list=d&&d.base===base&&Array.isArray(d.list)?d.list:clone(published)}catch(e){list=clone(published)}
-let cur=-1;
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'item';
+const DEFAULT_CATS={
+  streaming:{a:'اشتراكات البث',e:'Streaming',f:'Streaming',order:0},
+  ai:{a:'أدوات وتصميم',e:'Tools and design',f:'Outils et design',order:1},
+  social:{a:'التواصل الاجتماعي',e:'Social media',f:'Réseaux sociaux',order:2},
+  gaming:{a:'الألعاب',e:'Gaming',f:'Jeux',order:3}
+};
+let list=[], cats={}, ready=false, cur=null, img='';
 
+const plansOf=p=>Array.isArray(p.plans)?p.plans:Object.values(p.plans||{});
+const strip=p=>{const {id,_o,...rest}=p;return rest};
 
-function summary(p){
-  if(p.plans&&p.plans.length){const v=p.plans.map(x=>+x.p||0),lo=Math.min(...v),hi=Math.max(...v);
-    return `${p.plans.length} plan${p.plans.length>1?'s':''}, ${lo===hi?lo:lo+'–'+hi} DA`}
-  return p.price?p.price+' DA':'Ask on WhatsApp';
+// ---- database (Realtime Database REST, signed in as the owner) ----
+async function fail(r){
+  if(r.status===401||r.status===403)return new Error('Not allowed. Publish the database rules and sign in with the owner email.');
+  let t='';try{t=await r.text()}catch(e){}
+  return new Error('Database error '+r.status+(t?': '+t.slice(0,160):''));
+}
+async function dbGet(path,q){const r=await A.call(path,q);if(!r.ok)throw await fail(r);return r.json()}
+// One atomic multi-path update; meta/v is bumped so every open storefront refreshes at once.
+async function dbUpdate(map){
+  map['meta/v']=Date.now();
+  const r=await A.call('','&x-http-method-override=PATCH',{method:'POST',body:JSON.stringify(map)});
+  if(!r.ok)throw await fail(r);
+}
+async function load(){
+  const [p,c,v]=await Promise.all([dbGet('products'),dbGet('categories'),dbGet('meta/v')]);
+  list=Object.entries(p||{}).map(([id,x])=>({id,...x})).sort((a,b)=>(a.order||0)-(b.order||0));
+  list.forEach(x=>{x._o=x.order});
+  cats=c||{};
+  ready=v!=null||list.length>0;
+}
+const catKeys=()=>Object.keys(cats).sort((a,b)=>(cats[a].order||0)-(cats[b].order||0));
+const catName=k=>cats[k]?(cats[k].e||cats[k].a||cats[k].f||k):k;
+
+// ---- operations ----
+async function saveProduct(o,id){
+  const map={};
+  if(!Object.keys(cats).length)Object.entries(DEFAULT_CATS).forEach(([k,v])=>{map['categories/'+k]=v});
+  map['products/'+id]=o;
+  await dbUpdate(map); await load(); render();
+}
+async function removeProduct(id){await dbUpdate({['products/'+id]:null}); await load(); render()}
+async function moveProduct(i,d){
+  const j=i+d; if(j<0||j>=list.length)return;
+  list.forEach((p,k)=>{p.order=k});
+  [list[i],list[j]]=[list[j],list[i]];
+  list.forEach((p,k)=>{p.order=k});
+  const map={}; list.forEach(p=>{if(p.order!==p._o)map['products/'+p.id+'/order']=p.order});
+  await dbUpdate(map); await load(); render();
+}
+// One-time migration of products.js into the database. Products already there (same name) are skipped.
+async function importCurrent(){
+  const src=window.MINOX_PRODUCTS||[], map={}, used=new Set(list.map(p=>p.id)), names=new Set(list.map(p=>p.n.toLowerCase()));
+  let order=list.length;
+  src.forEach(p=>{
+    if(names.has(p.n.toLowerCase()))return;
+    let id=slug(p.n),k=2; const b=id; while(used.has(id))id=b+'-'+k++;
+    used.add(id);
+    const o={...p,published:true,off:!!p.off,order:order++};
+    map['products/'+id]=o;
+  });
+  Object.entries(DEFAULT_CATS).forEach(([k,v])=>{if(!cats[k])map['categories/'+k]=v});
+  await dbUpdate(map); await load(); render();
+  return Object.keys(map).filter(k=>k.startsWith('products/')).length;
+}
+async function saveCategories(rows){
+  const map={}, keep=new Set();
+  rows.forEach((r,i)=>{
+    const o={order:i}; ['a','e','f'].forEach(l=>{if(r[l])o[l]=r[l]});
+    if(!(o.a||o.e||o.f))return;
+    let k=r.key;
+    if(!k){const b=slug(o.e||o.f||o.a).slice(0,30);k=b;let n=2;while(cats[k]||keep.has(k))k=b+'-'+n++}
+    keep.add(k); map['categories/'+k]=o;
+  });
+  for(const k of Object.keys(cats)){
+    if(keep.has(k))continue;
+    if(list.some(p=>p.c===k))throw new Error('The category “'+catName(k)+'” still has products. Move or delete them first.');
+    map['categories/'+k]=null;
+  }
+  await dbUpdate(map); await load(); render();
 }
 
+// ---- screen ----
+function summary(p){
+  const pl=plansOf(p);
+  if(pl.length){const v=pl.map(x=>+x.p||0),lo=Math.min(...v),hi=Math.max(...v);return `${pl.length} plan${pl.length>1?'s':''}, ${lo===hi?lo:lo+'–'+hi} DA`}
+  return p.price?p.price+' DA':'Ask on WhatsApp';
+}
 function render(){
-  try{localStorage.setItem(KEY,JSON.stringify({base,list}))}catch(e){}
-  const dirty=JSON.stringify(list)!==JSON.stringify(published);
-  $('#status').innerHTML=dirty
-    ? '<b>You have unpublished changes.</b> They are saved in this browser only. Download products.js and upload it to your site, next to index.html, to make them live.'
-    : 'No changes yet. You can change prices and durations here. Edits stay in this browser until you download <b>products.js</b> and upload it next to index.html. No password is needed: nothing here changes the live store by itself.';
-  $('#rows').innerHTML=list.map((p,i)=>`<tr><td><b>${esc(p.n)}</b></td><td>${summary(p)}</td><td class="act"><button class="btn sm" data-i="${i}">Edit prices</button></td></tr>`).join('');
+  $('#status').innerHTML=ready
+    ? `Changes are saved to the database instantly and reach every visitor within seconds. No download or upload needed. <b>${list.length}</b> product${list.length===1?'':'s'}.`
+    : `<b>The database has no products yet.</b> Import the ${(window.MINOX_PRODUCTS||[]).length} products from products.js to start managing them here. <button class="btn sm" id="imp" type="button" style="margin-inline-start:8px">Import current products</button>`;
+  $('#rows').innerHTML=list.map((p,i)=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(catName(p.c))}</td><td>${summary(p)}</td><td>${p.published===false?'Unpublished':'Published'}${p.off?', sold out':''}</td><td class="act">
+    <button class="btn sm" data-a="up" data-i="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button>
+    <button class="btn sm" data-a="down" data-i="${i}" ${i<list.length-1?'':'disabled'} aria-label="Move down">↓</button>
+    <button class="btn sm" data-a="edit" data-i="${i}">Edit</button>
+    <button class="btn sm" data-a="del" data-i="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No products yet.</td></tr>';
 }
 
 function planRow(x){
@@ -135,40 +251,124 @@ function planRow(x){
   r.querySelector('button').onclick=()=>r.remove();
   $('#plans').appendChild(r);
 }
-
-function open(i){
-  cur=i; const p=list[i];
-  $('#dt').textContent=p.n;
-  $('#plans').innerHTML=''; (p.plans||[]).forEach(planRow);
-  $('#dlg').showModal();
+function showImg(){
+  const has=!!img;
+  $('#fv').hidden=!has; if(has)$('#fv').src=img;
+  $('#fi').value=img.startsWith('data:')?'':img;
+  $('#fi').placeholder=img.startsWith('data:')?'Uploaded picture (choose another file or paste a link to replace it)':'https://…';
+}
+function openEdit(i){
+  cur=i===null?null:list[i]; const p=cur||{};
+  $('#dt').textContent=cur?'Edit product':'Add product';
+  const view=Object.keys(cats).length?cats:DEFAULT_CATS;
+  const keys=Object.keys(view).sort((a,b)=>(view[a].order||0)-(view[b].order||0));
+  if(p.c&&!view[p.c])keys.push(p.c);
+  $('#fc').innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(view[k]?(view[k].e||view[k].a||view[k].f||k):k)}</option>`).join('');
+  $('#fc').value=p.c||keys[0];
+  $('#fn').value=p.n||'';
+  const n=p.note||{}; $('#dA').value=n.a||''; $('#dE').value=n.e||''; $('#dF').value=n.f||'';
+  $('#plans').innerHTML=''; plansOf(p).forEach(planRow);
+  $('#fp').value=p.price||''; $('#fd').value=p.dom||''; img=p.img||''; $('#ff').value=''; showImg();
+  $('#fo').checked=!!p.off; $('#fh').checked=p.published===false;
+  $('#ferr').textContent=''; $('#dlg').showModal();
 }
 
+// shrink an uploaded picture so it stays small in the database
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const im=new Image(), url=URL.createObjectURL(file);
+    im.onload=()=>{
+      URL.revokeObjectURL(url);
+      const c=document.createElement('canvas'), x=c.getContext('2d'); let out='';
+      for(const w of [360,260,180]){
+        const s=Math.min(w,im.width); c.width=s; c.height=Math.round(im.height*s/im.width);
+        x.clearRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+        out=c.toDataURL('image/webp',0.8); if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/png');
+        if(out.length<60000)break;
+      }
+      out.length<200000?res(out):rej(new Error('This picture is too large. Choose a smaller one.'));
+    };
+    im.onerror=()=>rej(new Error('Could not read this picture.'));
+    im.src=url;
+  });
+}
+
+async function busy(btn,label,fn,errEl){
+  const old=btn.textContent; btn.disabled=true; btn.textContent=label; errEl.textContent='';
+  try{await fn();return true}catch(x){errEl.textContent=x.message;return false}finally{btn.disabled=false;btn.textContent=old}
+}
+
+$('#add').onclick=()=>openEdit(null);
 $('#addPlan').onclick=()=>planRow();
 $('#cancel').onclick=()=>$('#dlg').close();
-
-$('#f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const plans=[...document.querySelectorAll('#plans .row')].map(r=>{const o={a:r.querySelector('.pa').value.trim(),e:r.querySelector('.pe').value.trim(),p:+r.querySelector('.pp').value},f=r.querySelector('.pf').value.trim();if(f)o.f=f;return o});
-  if(plans.length)list[cur].plans=plans; else delete list[cur].plans;
-  $('#dlg').close(); render();
+$('#fx').onclick=()=>{img='';$('#ff').value='';showImg()};
+$('#fi').addEventListener('input',e=>{img=e.target.value.trim();$('#fv').hidden=!img;if(img)$('#fv').src=img});
+$('#ff').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{img=await shrink(f);showImg();$('#ferr').textContent=''}catch(x){$('#ferr').textContent=x.message}
 });
 
-$('#rows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const o=cur?strip(cur):{order:list.length};
+  o.n=$('#fn').value.trim(); o.c=$('#fc').value;
+  o.published=!$('#fh').checked; o.off=$('#fo').checked;
+  const note={}; [['a','dA'],['e','dE'],['f','dF']].forEach(([k,id])=>{const v=$('#'+id).value.trim();if(v)note[k]=v});
+  if(Object.keys(note).length)o.note=note; else delete o.note;
+  const plans=[...document.querySelectorAll('#plans .row')].map(r=>{const x={a:r.querySelector('.pa').value.trim(),e:r.querySelector('.pe').value.trim(),p:+r.querySelector('.pp').value},f=r.querySelector('.pf').value.trim();if(!x.a)delete x.a;if(f)x.f=f;return x});
+  if(plans.length){o.plans=plans;delete o.price}else{delete o.plans;const pr=+$('#fp').value;if(pr>0)o.price=pr;else delete o.price}
+  if(img)o.img=img; else delete o.img;
+  const dom=$('#fd').value.trim(); if(dom)o.dom=dom; else delete o.dom;
+  let id=cur?cur.id:slug(o.n); if(!cur){const b=id;let k=2;while(list.some(p=>p.id===id))id=b+'-'+k++}
+  if(await busy($('#save'),'Saving…',()=>saveProduct(o,id),$('#ferr')))$('#dlg').close();
+});
 
-$('#reset').onclick=()=>{
-  if(!confirm('Discard all unpublished changes and go back to the current products.js?'))return;
-  list=clone(published); render();
-};
+$('#rows').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled)return;
+  const i=+b.dataset.i, a=b.dataset.a;
+  try{
+    if(a==='edit')return openEdit(i);
+    if(a==='del'){if(confirm('Delete “'+list[i].n+'”? This cannot be undone.'))await removeProduct(list[i].id);return}
+    await moveProduct(i,a==='up'?-1:1);
+  }catch(x){$('#status').textContent=x.message}
+});
 
+$('#status').addEventListener('click',async e=>{
+  if(e.target.id!=='imp')return;
+  const b=e.target; b.disabled=true; b.textContent='Importing…';
+  try{const n=await importCurrent();$('#status').innerHTML=`Imported <b>${n}</b> products. They are now live and managed from here.`;setTimeout(render,3000)}
+  catch(x){$('#status').textContent=x.message}
+});
+
+function catRow(k,v){
+  v=v||{}; const r=document.createElement('div'); r.className='crow'; r.dataset.key=k||'';
+  r.innerHTML=`<input class="input ca" placeholder="Arabic" value="${esc(v.a)}"><input class="input ce" placeholder="English" value="${esc(v.e)}"><input class="input cf" placeholder="French" value="${esc(v.f)}"><button class="btn sm" type="button" aria-label="Remove category">×</button>`;
+  r.querySelector('button').onclick=()=>r.remove();
+  $('#crows').appendChild(r);
+}
+$('#cats').onclick=()=>{$('#crows').innerHTML='';catKeys().forEach(k=>catRow(k,cats[k]));$('#cerr').textContent='';$('#cdlg').showModal()};
+$('#cadd').onclick=()=>catRow();
+$('#ccancel').onclick=()=>$('#cdlg').close();
+$('#cf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const rows=[...document.querySelectorAll('#crows .crow')].map(r=>({key:r.dataset.key,a:r.querySelector('.ca').value.trim(),e:r.querySelector('.ce').value.trim(),f:r.querySelector('.cf').value.trim()}));
+  if(await busy($('#csave'),'Saving…',()=>saveCategories(rows),$('#cerr')))$('#cdlg').close();
+});
+
+// Backup only: a products.js copy of what is published now. Never needed to publish changes.
 $('#dl').onclick=()=>{
-  const text='window.MINOX_PRODUCTS='+JSON.stringify(list,null,1)+';\n';
+  const arr=list.filter(p=>p.published!==false).map(p=>{const {id,_o,published,order,...r}=strip(p);if(r.plans)r.plans=plansOf(p);return r});
+  const text='window.MINOX_PRODUCTS='+JSON.stringify(arr,null,1)+';\n';
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/javascript'}));
-  a.download='products.js'; a.click();
+  a.download='products-backup.js'; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 
-render();
+async function start(){
+  try{await load();render()}catch(e){$('#status').textContent='Could not read the database: '+e.message}
+}
+window.MinoxAdmin={start,saveProduct,removeProduct,moveProduct,importCurrent,saveCategories,state:()=>({list,cats,ready})};
 })();
 </script>
 <script>
@@ -176,7 +376,7 @@ render();
   const A=window.MinoxAuth, gate=document.getElementById('gate');
   if(!A){gate.innerHTML='<div class="box"><b>Setup needed</b><div class="err">auth.js is missing. Upload it next to this page.</div></div>';return}
   document.getElementById('out').addEventListener('click',()=>{A.signOut();location.reload()});
-  A.gate({el:'#gate',onReady(){document.getElementById('adminMain').hidden=false;document.getElementById('out').hidden=false}});
+  A.gate({el:'#gate',onReady(){document.getElementById('adminMain').hidden=false;document.getElementById('out').hidden=false;window.MinoxAdmin&&window.MinoxAdmin.start()}});
 })();
 </script>
 </body>
