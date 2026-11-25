@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "visits": {
+      ".read": true,
+      ".write": "newData.isNumber() && newData.val() === data.val() + 1"
+    },
+    "orders": {
+      ".indexOn": ["t"],
+      ".read": "auth != null && auth.token.email === 'YOUR_EMAIL'",
+      "$id": {
+        ".read": true,
+        ".write": "(!data.exists() && newData.child('s').val() === 'new') || (auth != null && auth.token.email === 'YOUR_EMAIL')",
+        ".validate": "newData.hasChildren(['p','t','s'])"
+      }
+    },
+    "tickets": {
+      ".indexOn": ["t"],
+      ".read": "auth != null && auth.token.email === 'YOUR_EMAIL'",
+      "$id": {
+        ".read": true,
+        ".write": "(!data.exists() && newData.child('s').val() === 'open') || (auth != null && auth.token.email === 'YOUR_EMAIL')",
+        ".validate": "newData.hasChildren(['k','m','t','s'])",
+        "m": { ".validate": "newData.isString() && newData.val().length <= 800" }
+      }
+    }
+  }
+}

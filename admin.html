@@ -49,17 +49,20 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr 96px 38px;gap:8px;margin-bottom:8px}
 .chk{display:flex;align-items:center;gap:10px;cursor:pointer}
 .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.box{max-width:400px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;gap:14px}
+.err{color:var(--text2);min-height:1.4em;font-size:14px}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <span class="brand"><span class="logo" role="img" aria-label="MINOX"></span><span>MINOX<small>PRODUCTS ADMIN</small></span></span>
-    <span style="display:flex;gap:20px"><a href="support.html">Orders and tickets</a><a href="products.html?preview" target="_blank" rel="noopener">Preview draft in the store</a></span>
+    <span style="display:flex;gap:20px"><a href="support.html">Orders and tickets</a><button class="btn sm" id="out" type="button" hidden>Sign out</button><a href="products.html?preview" target="_blank" rel="noopener">Preview draft in the store</a></span>
   </div>
 </header>
 
-<main class="wrap">
+<div class="wrap" id="gate" style="padding:40px 0"></div>
+<main class="wrap" id="adminMain" hidden>
   <div class="top">
     <h1>Products</h1>
     <div class="acts">
@@ -94,6 +97,8 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
   </form>
 </dialog>
 
+<script src="config.js"></script>
+<script src="auth.js"></script>
 <script src="products.js"></script>
 <script>
 (()=>{
@@ -164,6 +169,14 @@ $('#dl').onclick=()=>{
 };
 
 render();
+})();
+</script>
+<script>
+(()=>{
+  const A=window.MinoxAuth, gate=document.getElementById('gate');
+  if(!A){gate.innerHTML='<div class="box"><b>Setup needed</b><div class="err">auth.js is missing. Upload it next to this page.</div></div>';return}
+  document.getElementById('out').addEventListener('click',()=>{A.signOut();location.reload()});
+  A.gate({el:'#gate',onReady(){document.getElementById('adminMain').hidden=false;document.getElementById('out').hidden=false}});
 })();
 </script>
 </body>

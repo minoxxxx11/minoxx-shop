@@ -1,21 +1,11 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAWNndbimqNKkf30dgCfELnTRBVOmoZs9c",
-  authDomain: "minox-shop.firebaseapp.com",
-  projectId: "minox-shop",
-  storageBucket: "minox-shop.firebasestorage.app",
-  messagingSenderId: "64691984224",
-  appId: "1:64691984224:web:7f95df04a9704b96173005",
-  measurementId: "G-TP17W9CT4J"
+// Plain script (NOT a module): no import lines, no Firebase SDK snippet.
+// It only sets window.MINOX_CFG, which the site, admin.html and support.html read.
+window.MINOX_CFG={
+ // Realtime Database URL: Firebase Console > Build > Realtime Database > Data (shown at the top).
+ // It looks like https://minox-shop-default-rtdb.firebaseio.com
+ // or https://minox-shop-default-rtdb.europe-west1.firebasedatabase.app depending on the region you chose.
+ db:'',
+ // Web API key: Firebase Console > Project settings > General > "Web API Key"
+ // (the same value as apiKey in the firebaseConfig snippet, it starts with AIza).
+ apiKey:''
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);

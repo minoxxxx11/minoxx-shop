@@ -50,19 +50,14 @@ tr:last-child td{border-bottom:0}
 <header>
   <div class="wrap">
     <span class="brand"><span class="logo" role="img" aria-label="MINOX"></span><span>MINOX<small>ORDERS AND TICKETS</small></span></span>
-    <a href="admin.html">Prices admin</a>
+    <span style="display:flex;gap:16px;align-items:center"><a href="admin.html">Prices admin</a><button class="btn sm" id="out" type="button" hidden>Sign out</button></span>
   </div>
 </header>
 
 <main class="wrap">
   <h1>Orders and tickets</h1>
 
-  <form class="box" id="login">
-    <label>Email<input class="input" id="em" type="email" autocomplete="username" required></label>
-    <label>Password<input class="input" id="pw" type="password" autocomplete="current-password" required></label>
-    <button class="btn solid" type="submit">Sign in</button>
-    <div class="err" id="err"></div>
-  </form>
+  <div id="gate"></div>
 
   <section id="app" hidden>
     <div class="bar">
@@ -76,38 +71,27 @@ tr:last-child td{border-bottom:0}
 </main>
 
 <script src="config.js"></script>
+<script src="auth.js"></script>
 <script>
 (()=>{
-const CFG=window.MINOX_CFG||{}, DB=(CFG.db||'').replace(/\/$/,'');
+const A=window.MinoxAuth;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const OS=['new','paid','delivered','cancelled'], TS=['open','review','resolved','compensated','rejected'];
 const KIND={access:'Not working / access problem',late:'Not received / late',wrong:'Wrong product',comp:'Compensation or refund request',other:'Other problem'};
+const WANT={replace:'Replace the product',refund:'Refund',comp:'Compensation',help:'Help only'};
 const date=t=>t?new Date(t).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'}):'';
-let token='', tab='orders', rows=[];
+let tab='orders', rows=[];
 
-const api=(path,q,init)=>fetch(`${DB}/${path}.json?auth=${encodeURIComponent(token)}${q||''}`,init);
-const patch=(path,body)=>api(path,'&x-http-method-override=PATCH',{method:'POST',body:JSON.stringify(body)});
-
-function signOut(msg){token='';$('#app').hidden=true;$('#login').hidden=false;$('#err').textContent=msg||''}
-
-$('#login').addEventListener('submit',async e=>{
-  e.preventDefault(); $('#err').textContent='';
-  if(!DB||!CFG.apiKey){$('#err').textContent='Set db and apiKey in config.js first.';return}
-  try{
-    const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(CFG.apiKey),
-      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value.trim(),password:$('#pw').value,returnSecureToken:true})});
-    const j=await r.json();
-    if(!r.ok)throw new Error((j.error&&j.error.message)||'Sign-in failed');
-    token=j.idToken; $('#login').hidden=true; $('#app').hidden=false; $('#pw').value=''; load();
-  }catch(x){$('#err').textContent=x.message}
-});
+const patch=(path,body)=>A.call(path,'&x-http-method-override=PATCH',{method:'POST',body:JSON.stringify(body)});
+const leave=()=>{A.signOut();location.reload()};
 
 async function load(){
+  $('#app').hidden=false; $('#out').hidden=false;
   $('#list').innerHTML='<div class="empty">Loading…</div>';
   try{
-    const r=await api(tab,'&orderBy=%22t%22&limitToLast=150');
-    if(r.status===401||r.status===403)return signOut('Session expired or this account is not allowed. Sign in again.');
+    const r=await A.call(tab,'&orderBy=%22t%22&limitToLast=150');
+    if(r.status===401||r.status===403)return leave();
     const d=await r.json();
     if(!r.ok){$('#list').innerHTML='<div class="empty">Error: '+esc(d&&d.error||r.status)+'</div>';return}
     rows=Object.entries(d||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.t||0)-(a.t||0));
@@ -126,7 +110,7 @@ function draw(){
   }else{
     $('#list').innerHTML=L.map(t=>`<article class="tk" data-id="${esc(t.id)}">
       <div class="tkh"><b>${esc(t.id)}</b><span>${date(t.t)}</span></div>
-      <p><b>${esc(KIND[t.k]||t.k)}</b> — ${t.o?'order '+esc(t.o):'no order ID'}</p>
+      <p><b>${esc(KIND[t.k]||t.k)}</b>${t.w?' — wants: '+esc(WANT[t.w]||t.w):''} — ${t.o?'order '+esc(t.o):'no order ID'}</p>
       ${t.os?`<p class="mut">${esc(t.os.p)}${t.os.l?', '+esc(t.os.l.e||t.os.l.a):''}${t.os.n?', '+esc(t.os.n)+' DA':''}, ${esc(t.os.s)}</p>`:''}
       <p>${esc(t.m)}</p>
       <div class="g2"><select class="sel ts">${TS.map(s=>`<option${s===t.s?' selected':''}>${s}</option>`).join('')}</select><input class="input tc" placeholder="Compensation (optional)" value="${esc(t.c)}"></div>
@@ -139,21 +123,25 @@ document.addEventListener('click',async e=>{
   const tb=e.target.closest('[data-tab]');
   if(tb){tab=tb.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));return load()}
   if(e.target.closest('#refresh'))return load();
+  if(e.target.closest('#out'))return leave();
   const sv=e.target.closest('.save');
   if(sv){
     const c=sv.closest('.tk');
     const r=await patch('tickets/'+c.dataset.id,{s:c.querySelector('.ts').value,c:c.querySelector('.tc').value.trim(),r:c.querySelector('.tr').value.trim()});
-    if(r.status===401||r.status===403)return signOut('Session expired. Sign in again.');
+    if(r.status===401||r.status===403)return leave();
     sv.textContent=r.ok?'Saved ✓':'Failed'; setTimeout(()=>sv.textContent='Save',1500);
   }
 });
 document.addEventListener('change',async e=>{
   const s=e.target.closest('.os'); if(!s)return;
   const r=await patch('orders/'+s.dataset.id,{s:s.value});
-  if(r.status===401||r.status===403)return signOut('Session expired. Sign in again.');
+  if(r.status===401||r.status===403)return leave();
   if(!r.ok)alert('Could not save the status.');
 });
 $('#q').addEventListener('input',draw);
+
+if(!A){$('#gate').innerHTML='<div class="box"><b>Setup needed</b><div class="err">auth.js is missing. Upload it next to this page.</div></div>'}
+else A.gate({el:'#gate',onReady:load});
 })();
 </script>
 </body>
