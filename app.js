@@ -22,6 +22,10 @@ document.body.insertAdjacentHTML('beforeend',`<footer id="contact">
         <div class="fh fh2" data-k="resT"></div>
         <a class="num" id="mailLink"></a>
       </div>
+      <div id="socialCol" hidden>
+        <div class="fh" data-k="follow"></div>
+        <div class="social" id="social"></div>
+      </div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> MINOX. <span data-k="rights"></span></span><span id="visits" hidden></span></div>
   </div>
@@ -78,7 +82,7 @@ ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية
  foot:'متجر منتجات رقمية. الطلب والتأكيد على واتساب.',support:'الدعم على واتساب',rights:'جميع الحقوق محفوظة.',visitors:'عدد الزوار: {n}',
  aboutT:'ما هو MINOX؟',aboutP:'متجر منتجات رقمية: اشتراكات وتطبيقات بريميوم وخدمات للتواصل الاجتماعي، بأسعار عادلة وتسليم سريع. كل شيء يتم على واتساب، بدون تسجيل ولا كلمة مرور.',
  ab:[['تسليم سريع','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['طلب بسيط','اضغط على المنتج وأكمل الطلب على واتساب. بدون حساب.'],['تتبّع ودعم','لكل طلب رقم تتبّع، وإذا حدثت مشكلة افتح تذكرة من المساعد.']],
- faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',
+ faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',follow:'تابعنا',
  msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب'},
  resT:'للجملة والموزّعين',resD:'هل تريد شراء كميات أو العمل معنا كموزّع؟ راسلنا عبر البريد الإلكتروني وسنرد عليك بالتفاصيل.',mailSubj:'MINOX — طلب كميات / موزّع'},
 en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
@@ -97,7 +101,7 @@ en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  foot:'A digital products store. Orders and confirmation on WhatsApp.',support:'WhatsApp support',rights:'All rights reserved.',visitors:'{n} visitors',
  aboutT:'What is MINOX?',aboutP:'A digital products store: subscriptions, premium apps and social media services at fair prices with fast delivery. Everything happens on WhatsApp, with no sign-up and no password.',
  ab:[['Fast delivery','Average delivery is under 30 minutes after payment is confirmed.'],['Simple ordering','Tap a product and finish the order on WhatsApp. No account needed.'],['Tracking and support','Every order has a tracking ID, and if something goes wrong you can open a ticket from the assistant.']],
- faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',
+ faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',follow:'Follow us',
  msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID'},
  resT:'Bulk orders and resellers',resD:'Want to buy in quantity or work with us as a reseller? Email us and we will reply with the details.',mailSubj:'MINOX — Bulk order / reseller'},
 fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
@@ -117,7 +121,7 @@ fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  foot:'Une boutique de produits numériques. Commandes et confirmation sur WhatsApp.',support:'Support WhatsApp',rights:'Tous droits réservés.',visitors:'{n} visiteurs',
  aboutT:'Qu’est-ce que MINOX\u00a0?',aboutP:'Une boutique de produits numériques\u00a0: abonnements, applications premium et services pour réseaux sociaux, à prix justes et livrés rapidement. Tout se passe sur WhatsApp, sans inscription ni mot de passe.',
  ab:[['Livraison rapide','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Commande simple','Appuyez sur un produit et terminez la commande sur WhatsApp. Aucun compte requis.'],['Suivi et support','Chaque commande a un numéro de suivi, et en cas de problème vous pouvez ouvrir un ticket depuis l’assistant.']],
- faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',
+ faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',follow:'Suivez-nous',
  msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande'}}
 };
 
@@ -445,6 +449,16 @@ $('#botFab').addEventListener('click',()=>{
 });
 $('#botX').addEventListener('click',()=>{$('#bot').hidden=true});
 
+// Social links (set in config.js). An icon shows only when its link is a real http(s) address.
+const SOCIAL={
+  instagram:{label:'Instagram',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>'},
+  facebook:{label:'Facebook',svg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>'}
+};
+{
+  const links=(window.MINOX_CFG&&window.MINOX_CFG.social)||{};
+  const html=Object.keys(SOCIAL).filter(k=>/^https?:\/\//i.test(links[k]||'')).map(k=>`<a href="${esc(links[k])}" target="_blank" rel="noopener" aria-label="${SOCIAL[k].label}" title="${SOCIAL[k].label}">${SOCIAL[k].svg}</a>`).join('');
+  $('#social').innerHTML=html; $('#socialCol').hidden=!html;
+}
 render();
 visits();
 syncCatalog();
