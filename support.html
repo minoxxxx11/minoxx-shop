@@ -105,7 +105,7 @@ function draw(){
   if(!L.length){$('#list').innerHTML='<div class="empty">Nothing here yet.</div>';return}
   if(tab==='orders'){
     $('#list').innerHTML='<div class="tw"><table><thead><tr><th>Order ID</th><th>Product</th><th>Plan</th><th>Price</th><th>Date</th><th>Status</th></tr></thead><tbody>'+
-      L.map(o=>`<tr><td class="mono">${esc(o.id)}</td><td>${esc(o.p)}</td><td>${esc(o.l?(o.l.e||o.l.a):'')}</td><td>${o.n?esc(o.n)+' DA':''}</td><td>${date(o.t)}</td><td><select class="sel os" data-id="${esc(o.id)}">${OS.map(s=>`<option${s===o.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+
+      L.map(o=>`<tr><td class="mono">${esc(o.id)}</td><td>${o.items?Object.values(o.items).map(i=>esc(i.p)+(i.l?' ('+esc(i.l.e||i.l.a)+')':'')+' ×'+i.q).join('<br>'):esc(o.p)}</td><td>${o.items?'':esc(o.l?(o.l.e||o.l.a):'')}</td><td>${o.n?esc(o.n)+' DA':''}</td><td>${date(o.t)}</td><td><select class="sel os" data-id="${esc(o.id)}">${OS.map(s=>`<option${s===o.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+
       '</tbody></table></div>';
   }else{
     $('#list').innerHTML=L.map(t=>`<article class="tk" data-id="${esc(t.id)}">

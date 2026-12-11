@@ -122,6 +122,29 @@
         "s": {
           ".validate": "newData.isString() && (newData.val() === 'new' || newData.val() === 'paid' || newData.val() === 'delivered' || newData.val() === 'cancelled')"
         },
+        "items": {
+          ".validate": "newData.numChildren() <= 20",
+          "$i": {
+            ".validate": "newData.hasChildren(['p','q'])",
+            "p": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "l": {
+              "$k": {
+                ".validate": "($k === 'a' || $k === 'e' || $k === 'f') && newData.isString() && newData.val().length <= 80"
+              }
+            },
+            "n": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "q": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 10"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
         "$other": {
           ".validate": false
         }

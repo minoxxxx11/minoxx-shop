@@ -5,6 +5,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="nav">
     <nav class="links" id="links"></nav>
     <div class="tools">
       <div class="lang" id="langs" role="group" aria-label="Language"><button type="button" data-l="ar">ع</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></div>
+      <button class="ib cartBtn" id="cartBtn" type="button" aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cc" id="cartCount" hidden>0</span></button>
       <button class="ib" id="themeBtn" type="button" aria-label="Theme"></button>
     </div>
   </div>
@@ -38,6 +39,8 @@ document.body.insertAdjacentHTML('beforeend',`<footer id="contact">
   <form class="bot-f" id="botF"><input id="botI" autocomplete="off"><button class="btn solid" type="submit" id="botS"></button></form>
 </section>
 `);
+document.body.insertAdjacentHTML('beforeend','<div class="cscrim" id="cscrim" hidden></div><aside class="cdr" id="cdr" hidden aria-label="Cart"></aside><div class="toast" id="toast" role="status" hidden></div>');
+
 const WA='213696087767', WA_SHOW='+213 696 087 767', MAIL='a2x4i.collab@gmail.com';
 
 // Real visitor counter (shared by everyone), stored in your own Firebase Realtime Database.
@@ -83,7 +86,8 @@ ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية
  aboutT:'ما هو MINOX؟',aboutP:'متجر منتجات رقمية: اشتراكات وتطبيقات بريميوم وخدمات للتواصل الاجتماعي، بأسعار عادلة وتسليم سريع. كل شيء يتم على واتساب، بدون تسجيل ولا كلمة مرور.',
  ab:[['تسليم سريع','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['طلب بسيط','اضغط على المنتج وأكمل الطلب على واتساب. بدون حساب.'],['تتبّع ودعم','لكل طلب رقم تتبّع، وإذا حدثت مشكلة افتح تذكرة من المساعد.']],
  faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',follow:'تابعنا',
- msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب'},
+ cartT:'سلة الطلبات',cartEmpty:'السلة فارغة.',addCart:'أضف إلى السلة',added:'تمت الإضافة إلى السلة',finalPrice:'السعر النهائي',unpriced:'المنتجات بلا سعر معلن يؤكد سعرها فريقنا على واتساب.',clearCart:'إفراغ السلة',rm:'حذف',closeX:'إغلاق',
+ msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب',tot:'الإجمالي',ask:'السعر على واتساب'},
  resT:'للجملة والموزّعين',resD:'هل تريد شراء كميات أو العمل معنا كموزّع؟ راسلنا عبر البريد الإلكتروني وسنرد عليك بالتفاصيل.',mailSubj:'MINOX — طلب كميات / موزّع'},
 en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  nav:['Home','Products','FAQ','Contact'],
@@ -102,7 +106,8 @@ en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  aboutT:'What is MINOX?',aboutP:'A digital products store: subscriptions, premium apps and social media services at fair prices with fast delivery. Everything happens on WhatsApp, with no sign-up and no password.',
  ab:[['Fast delivery','Average delivery is under 30 minutes after payment is confirmed.'],['Simple ordering','Tap a product and finish the order on WhatsApp. No account needed.'],['Tracking and support','Every order has a tracking ID, and if something goes wrong you can open a ticket from the assistant.']],
  faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',follow:'Follow us',
- msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID'},
+ cartT:'Cart',cartEmpty:'Your cart is empty.',addCart:'Add to cart',added:'Added to cart',finalPrice:'Final price',unpriced:'Items without a listed price are confirmed by our team on WhatsApp.',clearCart:'Clear cart',rm:'Remove',closeX:'Close',
+ msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID',tot:'Total',ask:'Price on WhatsApp'},
  resT:'Bulk orders and resellers',resD:'Want to buy in quantity or work with us as a reseller? Email us and we will reply with the details.',mailSubj:'MINOX — Bulk order / reseller'},
 fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  nav:['Accueil','Produits','FAQ','Contact'],
@@ -122,7 +127,8 @@ fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  aboutT:'Qu’est-ce que MINOX\u00a0?',aboutP:'Une boutique de produits numériques\u00a0: abonnements, applications premium et services pour réseaux sociaux, à prix justes et livrés rapidement. Tout se passe sur WhatsApp, sans inscription ni mot de passe.',
  ab:[['Livraison rapide','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Commande simple','Appuyez sur un produit et terminez la commande sur WhatsApp. Aucun compte requis.'],['Suivi et support','Chaque commande a un numéro de suivi, et en cas de problème vous pouvez ouvrir un ticket depuis l’assistant.']],
  faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',follow:'Suivez-nous',
- msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande'}}
+ cartT:'Panier',cartEmpty:'Votre panier est vide.',addCart:'Ajouter au panier',added:'Ajouté au panier',finalPrice:'Prix final',unpriced:'Les articles sans prix affiché sont confirmés par notre équipe sur WhatsApp.',clearCart:'Vider le panier',rm:'Retirer',closeX:'Fermer',
+ msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande',tot:'Total',ask:'Prix sur WhatsApp'}}
 };
 
 let P=window.MINOX_PRODUCTS||[];
@@ -199,7 +205,7 @@ function grid(){
     const sel=has?`<select class="sel" aria-label="${t.plan}">${p.plans.map((x,j)=>`<option value="${j}">${esc(lbl(x))}</option>`).join('')}</select>`:'';
     const ini=p.n.slice(0,2).toUpperCase();
     const ph=(p.img||p.dom)?`<img src="${esc(p.img||fav(p.dom))}" class="${p.img?'':'ico'}" data-d="${esc(p.dom||'')}" data-s="${p.img?'':'1'}" data-t="${esc(ini)}" alt="" loading="lazy" onerror="imgErr(this)">`:esc(ini);
-    const btn=p.off?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.order}</button>`;
+    const btn=p.off?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.addCart}</button>`;
     return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${esc(catName(p.c))}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
   }).join('');
 }
@@ -213,6 +219,7 @@ function render(){
   $('#mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.mailSubj);
   showVisits();
   botLabels();
+  paintCount();if(!$('#cdr').hidden)paintCart();
   $('#themeBtn').textContent=theme==='dark'?'☀':'☾';
   const cur=norm(location.pathname.split('/').pop());
   $('#links').innerHTML=['index.html','products.html','faq.html','#contact'].map((h,i)=>`<a href="${h}"${norm(h)===cur?' aria-current="page"':''}>${t.nav[i]}</a>`).join('');
@@ -234,18 +241,66 @@ $('#grid').addEventListener('change',e=>{
   const c=e.target.closest('.card'), p=P[c.dataset.i];
   c.querySelector('.pr').textContent=money(p.plans[e.target.value].p);
 });
-$('#grid').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b)return;
-  const c=b.closest('.card'), p=P[c.dataset.i], s=c.querySelector('.sel'), m=T[lang].msg;
-  const x=p.plans&&p.plans.length?p.plans[s.value]:null;
-  const oid=rid('MNX');   // every order gets a tracking ID
-  const o={p:p.n,s:'new'};
-  if(x){o.l={a:x.a,e:x.e,f:x.f};o.n=x.p}else if(p.price)o.n=p.price;
+// ---- Cart: add several products, see the final price, send everything as ONE WhatsApp order ----
+const CART_KEY='mx-cart', MAXQ=10;
+let cart=(()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return []}})();
+const saveCart=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}};
+function cartTotal(){let sum=0,unpriced=0;cart.forEach(l=>{l.u==null?unpriced++:(sum+=l.u*l.q)});return {sum,unpriced}}
+function paintCount(){const n=cart.reduce((a,l)=>a+l.q,0),e=$('#cartCount');e.textContent=n;e.hidden=!n}
+let toastTimer;
+function toast(m){const e=$('#toast');e.innerHTML=`${esc(m)} <button type="button" class="lnk" data-copen>${T[lang].cartT}</button>`;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{e.hidden=true},2600)}
+function addToCart(p,x){
+  const key=p.n+'|'+(x?(x.e||x.a):''), line=cart.find(l=>l.k===key);
+  if(line){if(line.q<MAXQ)line.q++}
+  else cart.push({k:key,n:p.n,l:x?{a:x.a,e:x.e,f:x.f}:null,u:x?x.p:(p.price||null),q:1});
+  saveCart();paintCount();toast(T[lang].added);
+}
+// keep prices in line with the live catalog, and drop products that are sold out or gone
+function syncCart(){
+  cart=cart.filter(l=>{
+    const p=P.find(x=>x.n===l.n); if(!p)return !P.length;          // keep everything while the catalog is still loading
+    if(p.off)return false;
+    const pl=l.l&&p.plans?p.plans.find(x=>(x.e||x.a)===(l.l.e||l.l.a)):null;
+    if(l.l&&!pl)return false;
+    l.u=pl?pl.p:(p.price||null); return true;
+  });
+  saveCart();paintCount();
+}
+function paintCart(){
+  const t=T[lang],{sum,unpriced}=cartTotal();
+  $('#cdr').innerHTML=`<div class="ch"><b>${t.cartT}</b><button class="ib sm" data-cx type="button">${t.closeX}</button></div>
+  <div class="ci">${cart.length?cart.map((l,i)=>`<div class="cl"><div class="cm"><b>${esc(l.n)}</b>${l.l?`<span>${esc(lbl(l.l))}</span>`:''}<div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="−">−</button><span>${l.q}</span><button type="button" data-cq="${i}" data-d="1" aria-label="+">+</button><button type="button" class="rm" data-crm="${i}">${t.rm}</button></div></div><div class="cp">${l.u==null?t.ask:money(l.u*l.q)}</div></div>`).join(''):`<p class="empty">${t.cartEmpty}</p>`}</div>
+  <div class="cf">${unpriced?`<p class="mut">${t.unpriced}</p>`:''}<div class="ct"><span>${t.finalPrice}</span><b>${money(sum)}</b></div><button class="btn solid" type="button" data-cgo ${cart.length?'':'disabled'}>${t.order}</button>${cart.length?`<button class="lnk" type="button" data-cclr>${t.clearCart}</button>`:''}</div>`;
+}
+function openCart(){syncCart();paintCart();$('#cdr').hidden=false;$('#cscrim').hidden=false;$('#toast').hidden=true}
+function closeCart(){$('#cdr').hidden=true;$('#cscrim').hidden=true}
+function checkout(){
+  syncCart(); if(!cart.length)return;
+  const m=T[lang].msg, oid=rid('MNX'), {sum,unpriced}=cartTotal();
+  const o={p:(cart[0].n+(cart.length>1?' +'+(cart.length-1):'')).slice(0,80),s:'new',items:cart.map(l=>{const it={p:l.n,q:l.q};if(l.l)it.l=l.l;if(l.u!=null)it.n=l.u;return it})};
+  if(sum>0)o.n=sum;
   saveRec('orders',oid,o).catch(()=>{});
-  let text=`${m.h}\n${m.id}: ${oid}\n${m.p}: ${p.n}`;
-  if(x)text+=`\n${m.pl}: ${lbl(x)}\n${m.pr}: ${money(x.p)}`;else if(p.price)text+=`\n${m.pr}: ${money(p.price)}`;
+  const lines=cart.map((l,i)=>`${i+1}. ${l.n}${l.l?' — '+lbl(l.l):''} × ${l.q} — ${l.u!=null?money(l.u*l.q):m.ask}`);
+  const text=`${m.h}\n${m.id}: ${oid}\n\n${lines.join('\n')}\n\n${m.tot}: ${money(sum)}${unpriced?' + '+m.ask:''}`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank','noopener');
+  cart=[];saveCart();paintCount();closeCart();
+}
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled)return;
+  const c=b.closest('.card'), p=P[c.dataset.i], s=c.querySelector('.sel');
+  addToCart(p,p.plans&&p.plans.length?p.plans[s.value]:null);
 });
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);
+  if(g('#cartBtn')||g('[data-copen]'))return openCart();
+  if(g('[data-cx]')||g('#cscrim'))return closeCart();
+  let el;
+  if((el=g('[data-cq]'))){const l=cart[+el.dataset.cq],n=l.q+ +el.dataset.d;if(n>=1&&n<=MAXQ)l.q=n;saveCart();paintCount();return paintCart()}
+  if((el=g('[data-crm]'))){cart.splice(+el.dataset.crm,1);saveCart();paintCount();return paintCart()}
+  if(g('[data-cclr]')){cart=[];saveCart();paintCount();return paintCart()}
+  if(g('[data-cgo]'))return checkout();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cdr').hidden)closeCart()});
 
 $('#waLink').href='https://wa.me/'+WA;
 $('#faqWa').href='https://wa.me/'+WA;
@@ -333,7 +388,9 @@ async function loadRec(kind,id){
   return ls('mx-'+kind)[id]||null;
 }
 
-const orderText=o=>[`${tx('lP')}: ${o.p}`,o.l?`${tx('lPl')}: ${lbl(o.l)}`:'',o.n?`${tx('lPr')}: ${money(o.n)}`:'',o.t?`${tx('lD')}: ${when(o.t)}`:'',`${tx('lS')}: ${stat(o.s)}`].filter(Boolean).join('\n');
+const orderText=o=>{const its=o.items?(Array.isArray(o.items)?o.items:Object.values(o.items)):null;
+  return [...(its?its.map(i=>`• ${i.p}${i.l?' — '+lbl(i.l):''} × ${i.q}${i.n!=null?' — '+money(i.n*i.q):''}`):[`${tx('lP')}: ${o.p}`,o.l?`${tx('lPl')}: ${lbl(o.l)}`:'']),
+    o.n?`${tx('lPr')}: ${money(o.n)}`:'',o.t?`${tx('lD')}: ${when(o.t)}`:'',`${tx('lS')}: ${stat(o.s)}`].filter(Boolean).join('\n')};
 const ticketText=c=>[`${tx('lT')}: ${tx('ty_'+c.k)}`,c.w?`${tx('lW')}: ${tx('w_'+c.w)}`:'',c.o?`${tx('lID')}: ${c.o}`:'',c.os?orderText(c.os):'',`${tx('lM')}: ${c.m}`].filter(Boolean).join('\n');
 const say=(t,w)=>{const m=document.createElement('div');m.className='msg '+(w||'b');m.textContent=t;$('#botM').append(m);$('#botM').scrollTop=1e9};
 const quick=a=>{$('#botQ').innerHTML=a.map(([k,l])=>`<button type="button" class="chip" data-q="${esc(k)}">${esc(l)}</button>`).join('')};

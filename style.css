@@ -112,4 +112,27 @@ footer p{color:var(--text2);max-width:320px;margin-top:14px}
 .bot-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .bot-f input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .bot-f .btn{padding:10px 16px}
+
+/* cart */
+.cartBtn{position:relative}
+.cc{position:absolute;inset-block-start:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--inv);color:var(--onInv);font-size:11px;font-weight:700}
+.cscrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6)}
+.cdr{position:fixed;inset-block:0;inset-inline-end:0;z-index:61;width:min(420px,100%);display:flex;flex-direction:column;background:var(--bg);border-inline-start:1px solid var(--line);animation:cin .28s}
+@keyframes cin{from{transform:translateX(24px);opacity:0}}
+[dir=rtl] .cdr{animation-name:cinr}
+@keyframes cinr{from{transform:translateX(-24px);opacity:0}}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);font-size:18px}
+.ci{flex:1;overflow:auto;padding:6px 22px}
+.cl{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cm{display:grid;gap:4px}
+.cm span{color:var(--muted);font-size:14px}
+.cq{display:flex;align-items:center;gap:10px;margin-top:6px}
+.cq button{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;font-size:16px;cursor:pointer}
+.cq .rm{width:auto;padding:0 8px;border:0;color:var(--muted);text-decoration:underline;font-size:13px}
+.cp{white-space:nowrap;font-weight:600}
+.cf{padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:12px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer}
+.toast{position:fixed;inset-block-end:90px;left:50%;transform:translateX(-50%);z-index:70;padding:12px 18px;border-radius:12px;background:var(--inv);color:var(--onInv);font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast .lnk{color:var(--onInv)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
