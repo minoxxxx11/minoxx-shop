@@ -86,7 +86,7 @@ ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية
  aboutT:'ما هو MINOX؟',aboutP:'متجر منتجات رقمية: اشتراكات وتطبيقات بريميوم وخدمات للتواصل الاجتماعي، بأسعار عادلة وتسليم سريع. كل شيء يتم على واتساب، بدون تسجيل ولا كلمة مرور.',
  ab:[['تسليم سريع','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['طلب بسيط','اضغط على المنتج وأكمل الطلب على واتساب. بدون حساب.'],['تتبّع ودعم','لكل طلب رقم تتبّع، وإذا حدثت مشكلة افتح تذكرة من المساعد.']],
  faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',follow:'تابعنا',
- cartT:'سلة الطلبات',cartEmpty:'السلة فارغة.',addCart:'أضف إلى السلة',added:'تمت الإضافة إلى السلة',finalPrice:'السعر النهائي',unpriced:'المنتجات بلا سعر معلن يؤكد سعرها فريقنا على واتساب.',clearCart:'إفراغ السلة',rm:'حذف',closeX:'إغلاق',
+ cartT:'سلة الطلبات',cartEmpty:'السلة فارغة.',addCart:'أضف إلى السلة',added:'تمت الإضافة إلى السلة',finalPrice:'السعر النهائي',unpriced:'المنتجات بلا سعر معلن يؤكد سعرها فريقنا على واتساب.',clearCart:'إفراغ السلة',rm:'حذف',closeX:'إغلاق',sentT:'طلبك جاهز',sendWa:'أرسل الطلب على واتساب',copyMsg:'نسخ الرسالة',copied:'تم النسخ',doneNote:'اضغط الزر لإرسال الطلب. إذا لم يفتح واتساب تلقائيًا فهذا الزر يفتحه لك.',changed:'تمت إزالة منتجات لم تعد متوفرة.',
  msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب',tot:'الإجمالي',ask:'السعر على واتساب'},
  resT:'للجملة والموزّعين',resD:'هل تريد شراء كميات أو العمل معنا كموزّع؟ راسلنا عبر البريد الإلكتروني وسنرد عليك بالتفاصيل.',mailSubj:'MINOX — طلب كميات / موزّع'},
 en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
@@ -106,7 +106,7 @@ en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  aboutT:'What is MINOX?',aboutP:'A digital products store: subscriptions, premium apps and social media services at fair prices with fast delivery. Everything happens on WhatsApp, with no sign-up and no password.',
  ab:[['Fast delivery','Average delivery is under 30 minutes after payment is confirmed.'],['Simple ordering','Tap a product and finish the order on WhatsApp. No account needed.'],['Tracking and support','Every order has a tracking ID, and if something goes wrong you can open a ticket from the assistant.']],
  faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',follow:'Follow us',
- cartT:'Cart',cartEmpty:'Your cart is empty.',addCart:'Add to cart',added:'Added to cart',finalPrice:'Final price',unpriced:'Items without a listed price are confirmed by our team on WhatsApp.',clearCart:'Clear cart',rm:'Remove',closeX:'Close',
+ cartT:'Cart',cartEmpty:'Your cart is empty.',addCart:'Add to cart',added:'Added to cart',finalPrice:'Final price',unpriced:'Items without a listed price are confirmed by our team on WhatsApp.',clearCart:'Clear cart',rm:'Remove',closeX:'Close',sentT:'Your order is ready',sendWa:'Send on WhatsApp',copyMsg:'Copy message',copied:'Copied',doneNote:'Tap the button to send the order. If WhatsApp did not open by itself, this button opens it.',changed:'Some products were removed because they are no longer available.',
  msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID',tot:'Total',ask:'Price on WhatsApp'},
  resT:'Bulk orders and resellers',resD:'Want to buy in quantity or work with us as a reseller? Email us and we will reply with the details.',mailSubj:'MINOX — Bulk order / reseller'},
 fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
@@ -127,7 +127,7 @@ fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  aboutT:'Qu’est-ce que MINOX\u00a0?',aboutP:'Une boutique de produits numériques\u00a0: abonnements, applications premium et services pour réseaux sociaux, à prix justes et livrés rapidement. Tout se passe sur WhatsApp, sans inscription ni mot de passe.',
  ab:[['Livraison rapide','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Commande simple','Appuyez sur un produit et terminez la commande sur WhatsApp. Aucun compte requis.'],['Suivi et support','Chaque commande a un numéro de suivi, et en cas de problème vous pouvez ouvrir un ticket depuis l’assistant.']],
  faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',follow:'Suivez-nous',
- cartT:'Panier',cartEmpty:'Votre panier est vide.',addCart:'Ajouter au panier',added:'Ajouté au panier',finalPrice:'Prix final',unpriced:'Les articles sans prix affiché sont confirmés par notre équipe sur WhatsApp.',clearCart:'Vider le panier',rm:'Retirer',closeX:'Fermer',
+ cartT:'Panier',cartEmpty:'Votre panier est vide.',addCart:'Ajouter au panier',added:'Ajouté au panier',finalPrice:'Prix final',unpriced:'Les articles sans prix affiché sont confirmés par notre équipe sur WhatsApp.',clearCart:'Vider le panier',rm:'Retirer',closeX:'Fermer',sentT:'Votre commande est prête',sendWa:'Envoyer sur WhatsApp',copyMsg:'Copier le message',copied:'Copié',doneNote:'Appuyez sur le bouton pour envoyer la commande. Si WhatsApp ne s’est pas ouvert, ce bouton l’ouvre.',changed:'Certains produits ont été retirés car ils ne sont plus disponibles.',
  msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande',tot:'Total',ask:'Prix sur WhatsApp'}}
 };
 
@@ -219,7 +219,7 @@ function render(){
   $('#mailBtn').href='mailto:'+MAIL+'?subject='+encodeURIComponent(t.mailSubj);
   showVisits();
   botLabels();
-  paintCount();if(!$('#cdr').hidden)paintCart();
+  paintCount();if(!$('#cdr').hidden)paintDrawer();
   $('#themeBtn').textContent=theme==='dark'?'☀':'☾';
   const cur=norm(location.pathname.split('/').pop());
   $('#links').innerHTML=['index.html','products.html','faq.html','#contact'].map((h,i)=>`<a href="${h}"${norm(h)===cur?' aria-current="page"':''}>${t.nav[i]}</a>`).join('');
@@ -243,20 +243,25 @@ $('#grid').addEventListener('change',e=>{
 });
 // ---- Cart: add several products, see the final price, send everything as ONE WhatsApp order ----
 const CART_KEY='mx-cart', MAXQ=10;
-let cart=(()=>{try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return []}})();
-const saveCart=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){}};
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const jset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=jget(CART_KEY,[]), last=jget('mx-last',null);          // last = the order just sent: {id, text}
+const saveCart=()=>jset(CART_KEY,cart);
+const setLast=v=>{last=v;jset('mx-last',v)};
+const waUrl=text=>`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 function cartTotal(){let sum=0,unpriced=0;cart.forEach(l=>{l.u==null?unpriced++:(sum+=l.u*l.q)});return {sum,unpriced}}
 function paintCount(){const n=cart.reduce((a,l)=>a+l.q,0),e=$('#cartCount');e.textContent=n;e.hidden=!n}
 let toastTimer;
-function toast(m){const e=$('#toast');e.innerHTML=`${esc(m)} <button type="button" class="lnk" data-copen>${T[lang].cartT}</button>`;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{e.hidden=true},2600)}
+function toast(m,withCart){const e=$('#toast');e.innerHTML=esc(m)+(withCart===false?'':` <button type="button" class="lnk" data-copen>${T[lang].cartT}</button>`);e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{e.hidden=true},2600)}
 function addToCart(p,x){
   const key=p.n+'|'+(x?(x.e||x.a):''), line=cart.find(l=>l.k===key);
   if(line){if(line.q<MAXQ)line.q++}
   else cart.push({k:key,n:p.n,l:x?{a:x.a,e:x.e,f:x.f}:null,u:x?x.p:(p.price||null),q:1});
-  saveCart();paintCount();toast(T[lang].added);
+  setLast(null);saveCart();paintCount();toast(T[lang].added);
 }
-// keep prices in line with the live catalog, and drop products that are sold out or gone
+// keep prices in line with the live catalog and drop products that are sold out or gone; returns how many were removed
 function syncCart(){
+  const before=cart.length;
   cart=cart.filter(l=>{
     const p=P.find(x=>x.n===l.n); if(!p)return !P.length;          // keep everything while the catalog is still loading
     if(p.off)return false;
@@ -264,26 +269,39 @@ function syncCart(){
     if(l.l&&!pl)return false;
     l.u=pl?pl.p:(p.price||null); return true;
   });
-  saveCart();paintCount();
+  saveCart();paintCount();return before-cart.length;
 }
-function paintCart(){
+function paintCart(removed){
   const t=T[lang],{sum,unpriced}=cartTotal();
   $('#cdr').innerHTML=`<div class="ch"><b>${t.cartT}</b><button class="ib sm" data-cx type="button">${t.closeX}</button></div>
-  <div class="ci">${cart.length?cart.map((l,i)=>`<div class="cl"><div class="cm"><b>${esc(l.n)}</b>${l.l?`<span>${esc(lbl(l.l))}</span>`:''}<div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="−">−</button><span>${l.q}</span><button type="button" data-cq="${i}" data-d="1" aria-label="+">+</button><button type="button" class="rm" data-crm="${i}">${t.rm}</button></div></div><div class="cp">${l.u==null?t.ask:money(l.u*l.q)}</div></div>`).join(''):`<p class="empty">${t.cartEmpty}</p>`}</div>
+  <div class="ci">${removed?`<p class="mut" style="padding-top:14px">${t.changed}</p>`:''}${cart.length?cart.map((l,i)=>`<div class="cl"><div class="cm"><b>${esc(l.n)}</b>${l.l?`<span>${esc(lbl(l.l))}</span>`:''}<div class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="−">−</button><span>${l.q}</span><button type="button" data-cq="${i}" data-d="1" aria-label="+">+</button><button type="button" class="rm" data-crm="${i}">${t.rm}</button></div></div><div class="cp">${l.u==null?t.ask:money(l.u*l.q)}</div></div>`).join(''):`<p class="empty">${t.cartEmpty}</p>`}</div>
   <div class="cf">${unpriced?`<p class="mut">${t.unpriced}</p>`:''}<div class="ct"><span>${t.finalPrice}</span><b>${money(sum)}</b></div><button class="btn solid" type="button" data-cgo ${cart.length?'':'disabled'}>${t.order}</button>${cart.length?`<button class="lnk" type="button" data-cclr>${t.clearCart}</button>`:''}</div>`;
 }
-function openCart(){syncCart();paintCart();$('#cdr').hidden=false;$('#cscrim').hidden=false;$('#toast').hidden=true}
+// After ordering: the order ID and a real WhatsApp link. A real link works everywhere, even where a pop-up is blocked
+// (Instagram and Facebook in-app browsers, some phones), so the customer can always finish the order.
+function paintDone(){
+  const t=T[lang];
+  $('#cdr').innerHTML=`<div class="ch"><b>${t.sentT}</b><button class="ib sm" data-cx type="button">${t.closeX}</button></div>
+  <div class="ci"><p style="margin-top:18px">${t.msg.id}: <b style="font-size:22px">${esc(last.id)}</b></p><p class="mut">${t.doneNote}</p></div>
+  <div class="cf"><a class="btn solid" href="${esc(waUrl(last.text))}" target="_blank" rel="noopener">${t.sendWa}</a><button class="lnk" type="button" data-ccopy>${t.copyMsg}</button></div>`;
+}
+function paintDrawer(removed){(!cart.length&&last&&!removed)?paintDone():paintCart(removed)}
+function openCart(){const removed=syncCart();paintDrawer(removed);$('#cdr').hidden=false;$('#cscrim').hidden=false;$('#toast').hidden=true}
 function closeCart(){$('#cdr').hidden=true;$('#cscrim').hidden=true}
+function openWa(url){   // best effort: open WhatsApp right away; the link in the drawer is the safety net
+  try{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+}
 function checkout(){
-  syncCart(); if(!cart.length)return;
+  const removed=syncCart();
+  if(!cart.length){paintCart(removed);return}                      // nothing left to order (products changed): say so instead of doing nothing
   const m=T[lang].msg, oid=rid('MNX'), {sum,unpriced}=cartTotal();
   const o={p:(cart[0].n+(cart.length>1?' +'+(cart.length-1):'')).slice(0,80),s:'new',items:cart.map(l=>{const it={p:l.n,q:l.q};if(l.l)it.l=l.l;if(l.u!=null)it.n=l.u;return it})};
   if(sum>0)o.n=sum;
-  saveRec('orders',oid,o).catch(()=>{});
+  try{saveRec('orders',oid,o).catch(()=>{})}catch(e){}             // saving the order never blocks the WhatsApp message
   const lines=cart.map((l,i)=>`${i+1}. ${l.n}${l.l?' — '+lbl(l.l):''} × ${l.q} — ${l.u!=null?money(l.u*l.q):m.ask}`);
   const text=`${m.h}\n${m.id}: ${oid}\n\n${lines.join('\n')}\n\n${m.tot}: ${money(sum)}${unpriced?' + '+m.ask:''}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank','noopener');
-  cart=[];saveCart();paintCount();closeCart();
+  setLast({id:oid,text});cart=[];saveCart();paintCount();
+  paintDone();openWa(waUrl(text));
 }
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b||b.disabled)return;
@@ -291,14 +309,19 @@ $('#grid').addEventListener('click',e=>{
   addToCart(p,p.plans&&p.plans.length?p.plans[s.value]:null);
 });
 document.addEventListener('click',e=>{
-  const g=s=>e.target.closest(s);
+  const g=s=>e.target.closest&&e.target.closest(s);
   if(g('#cartBtn')||g('[data-copen]'))return openCart();
   if(g('[data-cx]')||g('#cscrim'))return closeCart();
   let el;
   if((el=g('[data-cq]'))){const l=cart[+el.dataset.cq],n=l.q+ +el.dataset.d;if(n>=1&&n<=MAXQ)l.q=n;saveCart();paintCount();return paintCart()}
-  if((el=g('[data-crm]'))){cart.splice(+el.dataset.crm,1);saveCart();paintCount();return paintCart()}
+  if((el=g('[data-crm]'))){cart.splice(+el.dataset.crm,1);saveCart();paintCount();return paintDrawer()}
   if(g('[data-cclr]')){cart=[];saveCart();paintCount();return paintCart()}
   if(g('[data-cgo]'))return checkout();
+  if(g('[data-ccopy]')&&last){
+    const txt=last.text, fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()};
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).catch(fallback);
+    toast(T[lang].copied,false);
+  }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cdr').hidden)closeCart()});
 
