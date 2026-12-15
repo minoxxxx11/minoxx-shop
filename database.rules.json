@@ -190,6 +190,37 @@
           ".validate": false
         }
       }
+    },
+    "requests": {
+      ".indexOn": [
+        "t"
+      ],
+      ".read": "auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com'",
+      "$id": {
+        ".write": "(!data.exists() && newData.child('s').val() === 'new') || (auth != null && auth.token.email === 'ads.ikesraigamer@gmail.com')",
+        ".validate": "$id.matches(/^RQ-[A-Z0-9]{8}$/) && newData.hasChildren(['n','t','s'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "l": {
+          ".validate": "newData.isString() && (newData.val() === 'ar' || newData.val() === 'en' || newData.val() === 'fr')"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "s": {
+          ".validate": "newData.isString() && (newData.val() === 'new' || newData.val() === 'seen' || newData.val() === 'done')"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }

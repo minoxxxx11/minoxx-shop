@@ -87,6 +87,7 @@ ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية
  ab:[['تسليم سريع','متوسط التسليم أقل من 30 دقيقة بعد تأكيد الدفع.'],['طلب بسيط','اضغط على المنتج وأكمل الطلب على واتساب. بدون حساب.'],['تتبّع ودعم','لكل طلب رقم تتبّع، وإذا حدثت مشكلة افتح تذكرة من المساعد.']],
  faqMore:'لم تجد جوابك؟ اسأل المساعد أو راسلنا على واتساب.',waBtn:'راسلنا على واتساب',follow:'تابعنا',
  cartT:'سلة الطلبات',cartEmpty:'السلة فارغة.',addCart:'أضف إلى السلة',added:'تمت الإضافة إلى السلة',finalPrice:'السعر النهائي',unpriced:'المنتجات بلا سعر معلن يؤكد سعرها فريقنا على واتساب.',clearCart:'إفراغ السلة',rm:'حذف',closeX:'إغلاق',sentT:'طلبك جاهز',sendWa:'أرسل الطلب على واتساب',copyMsg:'نسخ الرسالة',copied:'تم النسخ',doneNote:'اضغط الزر لإرسال الطلب. إذا لم يفتح واتساب تلقائيًا فهذا الزر يفتحه لك.',changed:'تمت إزالة منتجات لم تعد متوفرة.',
+ reqT:'لم تجد التطبيق الذي تبحث عنه؟',reqSub:'اكتب اسم التطبيق أو الاشتراك الذي تريده وسنحاول توفيره لك.',reqName:'اسم التطبيق أو الخدمة',reqPh:'مثال: YouTube Premium',reqContact:'رقم واتساب أو بريدك الإلكتروني',reqContactPh:'لنتمكن من الرد عليك (اختياري)',reqNote:'ملاحظات',reqNotePh:'المدة أو الباقة التي تريدها (اختياري)',reqSend:'أرسل الطلب',reqSending:'جاري الإرسال…',reqNeed:'اكتب اسم التطبيق أولًا.',reqWait:'انتظر لحظة قبل إرسال طلب آخر.',reqThanks:'شكرًا لك! وصلنا طلبك.',reqThanksNote:'سنبحث عن توفيره ونتواصل معك قريبًا.',reqFail:'تعذّر الإرسال تلقائيًا. اضغط الزر لإرسال طلبك على واتساب.',reqWa:'أرسله أيضًا على واتساب',reqAnother:'طلب تطبيق آخر',reqId:'رقم الطلب',
  msg:{h:'طلب جديد — MINOX',p:'المنتج',pl:'المدة',pr:'السعر',id:'رقم الطلب',tot:'الإجمالي',ask:'السعر على واتساب'},
  resT:'للجملة والموزّعين',resD:'هل تريد شراء كميات أو العمل معنا كموزّع؟ راسلنا عبر البريد الإلكتروني وسنرد عليك بالتفاصيل.',mailSubj:'MINOX — طلب كميات / موزّع'},
 en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
@@ -107,6 +108,7 @@ en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  ab:[['Fast delivery','Average delivery is under 30 minutes after payment is confirmed.'],['Simple ordering','Tap a product and finish the order on WhatsApp. No account needed.'],['Tracking and support','Every order has a tracking ID, and if something goes wrong you can open a ticket from the assistant.']],
  faqMore:'Did not find your answer? Ask the assistant or message us on WhatsApp.',waBtn:'Message us on WhatsApp',follow:'Follow us',
  cartT:'Cart',cartEmpty:'Your cart is empty.',addCart:'Add to cart',added:'Added to cart',finalPrice:'Final price',unpriced:'Items without a listed price are confirmed by our team on WhatsApp.',clearCart:'Clear cart',rm:'Remove',closeX:'Close',sentT:'Your order is ready',sendWa:'Send on WhatsApp',copyMsg:'Copy message',copied:'Copied',doneNote:'Tap the button to send the order. If WhatsApp did not open by itself, this button opens it.',changed:'Some products were removed because they are no longer available.',
+ reqT:'Cannot find the app you are looking for?',reqSub:'Tell us the app or subscription you want and we will try to get it for you.',reqName:'App or service name',reqPh:'For example: YouTube Premium',reqContact:'WhatsApp number or e-mail',reqContactPh:'So we can reply to you (optional)',reqNote:'Notes',reqNotePh:'The duration or plan you want (optional)',reqSend:'Send request',reqSending:'Sending…',reqNeed:'Type the app name first.',reqWait:'Please wait a moment before sending another request.',reqThanks:'Thank you! We received your request.',reqThanksNote:'We will look into it and contact you soon.',reqFail:'It could not be sent automatically. Tap the button to send your request on WhatsApp.',reqWa:'Send it on WhatsApp too',reqAnother:'Request another app',reqId:'Request ID',
  msg:{h:'New order — MINOX',p:'Product',pl:'Duration',pr:'Price',id:'Order ID',tot:'Total',ask:'Price on WhatsApp'},
  resT:'Bulk orders and resellers',resD:'Want to buy in quantity or work with us as a reseller? Email us and we will reply with the details.',mailSubj:'MINOX — Bulk order / reseller'},
 fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
@@ -128,6 +130,7 @@ fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  ab:[['Livraison rapide','La livraison prend en moyenne moins de 30 minutes après la confirmation du paiement.'],['Commande simple','Appuyez sur un produit et terminez la commande sur WhatsApp. Aucun compte requis.'],['Suivi et support','Chaque commande a un numéro de suivi, et en cas de problème vous pouvez ouvrir un ticket depuis l’assistant.']],
  faqMore:'Vous n’avez pas trouvé votre réponse\u00a0? Demandez à l’assistant ou écrivez-nous sur WhatsApp.',waBtn:'Écrivez-nous sur WhatsApp',follow:'Suivez-nous',
  cartT:'Panier',cartEmpty:'Votre panier est vide.',addCart:'Ajouter au panier',added:'Ajouté au panier',finalPrice:'Prix final',unpriced:'Les articles sans prix affiché sont confirmés par notre équipe sur WhatsApp.',clearCart:'Vider le panier',rm:'Retirer',closeX:'Fermer',sentT:'Votre commande est prête',sendWa:'Envoyer sur WhatsApp',copyMsg:'Copier le message',copied:'Copié',doneNote:'Appuyez sur le bouton pour envoyer la commande. Si WhatsApp ne s’est pas ouvert, ce bouton l’ouvre.',changed:'Certains produits ont été retirés car ils ne sont plus disponibles.',
+ reqT:'Vous ne trouvez pas l’application recherchée\u00a0?',reqSub:'Indiquez l’application ou l’abonnement souhaité et nous essaierons de vous le proposer.',reqName:'Nom de l’application ou du service',reqPh:'Par exemple\u00a0: YouTube Premium',reqContact:'Numéro WhatsApp ou e-mail',reqContactPh:'Pour pouvoir vous répondre (facultatif)',reqNote:'Remarques',reqNotePh:'La durée ou la formule souhaitée (facultatif)',reqSend:'Envoyer la demande',reqSending:'Envoi…',reqNeed:'Saisissez d’abord le nom de l’application.',reqWait:'Patientez un instant avant d’envoyer une autre demande.',reqThanks:'Merci\u00a0! Nous avons bien reçu votre demande.',reqThanksNote:'Nous allons étudier la demande et vous recontacter bientôt.',reqFail:'L’envoi automatique a échoué. Appuyez sur le bouton pour envoyer votre demande sur WhatsApp.',reqWa:'L’envoyer aussi sur WhatsApp',reqAnother:'Demander une autre application',reqId:'N° de demande',
  msg:{h:'Nouvelle commande — MINOX',p:'Produit',pl:'Durée',pr:'Prix',id:'N° de commande',tot:'Total',ask:'Prix sur WhatsApp'}}
 };
 
@@ -220,6 +223,7 @@ function render(){
   showVisits();
   botLabels();
   paintCount();if(!$('#cdr').hidden)paintDrawer();
+  paintRequest();
   $('#themeBtn').textContent=theme==='dark'?'☀':'☾';
   const cur=norm(location.pathname.split('/').pop());
   $('#links').innerHTML=['index.html','products.html','faq.html','#contact'].map((h,i)=>`<a href="${h}"${norm(h)===cur?' aria-current="page"':''}>${t.nav[i]}</a>`).join('');
@@ -324,6 +328,51 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cdr').hidden)closeCart()});
+
+// ---- "Can't find an app?" request form: saved in the database, e-mailed, and opened on WhatsApp at the same time ----
+const RQ={ar:{h:'طلب منتج غير متوفر',app:'التطبيق / الخدمة',c:'التواصل',m:'ملاحظات'},en:{h:'Product request',app:'App / service',c:'Contact',m:'Notes'},fr:{h:'Demande de produit',app:'Application / service',c:'Contact',m:'Remarques'}};
+let RQST={done:false,id:'',url:'',ok:false}, lastReq=0;
+function paintRequest(){
+  const t=T[lang],b=$('#reqBox');
+  b.innerHTML=RQST.done
+    ?`<div class="rq"><h2>${t.reqThanks}</h2><p class="mut">${t.reqThanksNote}</p><p>${t.reqId}: <b>${esc(RQST.id)}</b></p>${RQST.ok?'':`<p class="mut">${t.reqFail}</p>`}<div class="cta"><a class="btn solid" href="${esc(RQST.url)}" target="_blank" rel="noopener">${t.reqWa}</a><button class="btn" type="button" data-rqnew>${t.reqAnother}</button></div></div>`
+    :`<div class="rq"><h2 id="reqTitle">${t.reqT}</h2><p class="mut">${t.reqSub}</p>
+      <form id="reqForm" novalidate>
+        <label>${t.reqName}<input class="input" name="app" maxlength="80" placeholder="${esc(t.reqPh)}" autocomplete="off" required></label>
+        <label>${t.reqContact}<input class="input" name="contact" maxlength="120" placeholder="${esc(t.reqContactPh)}" autocomplete="off"></label>
+        <label>${t.reqNote}<textarea class="input" name="note" maxlength="300" rows="3" placeholder="${esc(t.reqNotePh)}"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="err" id="reqErr" role="alert"></div>
+        <button class="btn solid" id="reqGo" type="submit">${t.reqSend}</button>
+      </form></div>`;
+}
+async function mailRequest(r){      // FormSubmit forwards the request to the store e-mail (the first one must be activated, see the notes)
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const body={_subject:`MINOX request ${r.id}: ${r.app}`,_template:'table',_captcha:'false',_honey:'',request_id:r.id,app:r.app,contact:r.contact||'-',notes:r.note||'-',language:lang};
+    if(/^\S+@\S+\.\S+$/.test(r.contact))body.email=r.contact;      // lets you reply straight from Gmail
+    const res=await fetch('https://formsubmit.co/ajax/'+((window.MINOX_CFG&&window.MINOX_CFG.requestEmail)||MAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    const j=await res.json().catch(()=>({}));
+    return res.ok&&(j.success===true||j.success==='true');
+  }catch(e){return false}finally{clearTimeout(timer)}
+}
+async function sendRequest(f){
+  const t=T[lang],err=$('#reqErr'); err.textContent='';
+  if(f.website.value)return;                                       // honeypot: only bots fill this field
+  const nm=f.app.value.trim().slice(0,80);
+  if(!nm){err.textContent=t.reqNeed;f.app.focus();return}
+  if(Date.now()-lastReq<20000){err.textContent=t.reqWait;return}
+  lastReq=Date.now();
+  const id=rid('RQ'),contact=f.contact.value.trim().slice(0,120),note=f.note.value.trim().slice(0,300),q=RQ[lang]||RQ.en;
+  const url=waUrl([`${q.h} ${id}`,`${q.app}: ${nm}`,contact?`${q.c}: ${contact}`:'',note?`${q.m}: ${note}`:''].filter(Boolean).join('\n'));
+  $('#reqGo').disabled=true;$('#reqGo').textContent=t.reqSending;
+  openWa(url);                                                      // WhatsApp opens now; the customer only has to press Send there
+  const rec={n:nm,s:'new',l:lang};if(contact)rec.c=contact;if(note)rec.m=note;
+  const [saved,mailed]=await Promise.all([saveRec('requests',id,rec).catch(()=>false),mailRequest({id,app:nm,contact,note})]);
+  RQST={done:true,id,url,ok:!!(saved||mailed)};paintRequest();
+}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='reqForm'){e.preventDefault();sendRequest(e.target)}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rqnew]')){RQST={done:false,id:'',url:'',ok:false};paintRequest()}});
 
 $('#waLink').href='https://wa.me/'+WA;
 $('#faqWa').href='https://wa.me/'+WA;

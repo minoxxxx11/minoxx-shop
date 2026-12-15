@@ -135,4 +135,14 @@ footer p{color:var(--text2);max-width:320px;margin-top:14px}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer}
 .toast{position:fixed;inset-block-end:90px;left:50%;transform:translateX(-50%);z-index:70;padding:12px 18px;border-radius:12px;background:var(--inv);color:var(--onInv);font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
 .toast .lnk{color:var(--onInv)}
+
+/* product request form */
+.rq{max-width:660px;margin-inline:auto;display:grid;gap:14px}
+.rq h2{font:600 clamp(24px,4vw,34px)/1.2 'Space Grotesk','IBM Plex Sans Arabic',sans-serif}
+.rq form{display:grid;gap:14px}
+.rq label{display:grid;gap:6px;color:var(--text2);font-size:14px}
+.rq .input{max-width:none;width:100%}
+.rq textarea.input{resize:vertical;font:inherit}
+.rq .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rq .err{min-height:1.4em;color:var(--text);font-size:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

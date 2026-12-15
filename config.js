@@ -6,6 +6,8 @@ window.MINOX_CFG={
  db:'https://minox-shop-default-rtdb.europe-west1.firebasedatabase.app',
  // Web API key. Public by design: the database rules are what protect the data.
  apiKey:'AIzaSyAWNndbimqNKkf30dgCfELnTRBVOmoZs9c',
+ // Where requests for apps you do not sell yet are e-mailed (through formsubmit.co). Change it to any Gmail you want.
+ requestEmail:'a2x4i.collab@gmail.com',
  // Your social pages: paste the full links (https://…). An icon appears in the footer of every page
  // only when its link is filled in.
  social:{

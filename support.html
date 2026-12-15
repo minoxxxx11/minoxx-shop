@@ -63,6 +63,7 @@ tr:last-child td{border-bottom:0}
     <div class="bar">
       <button class="btn sm on" data-tab="orders" type="button">Orders</button>
       <button class="btn sm" data-tab="tickets" type="button">Tickets</button>
+      <button class="btn sm" data-tab="requests" type="button">Requests</button>
       <button class="btn sm" id="refresh" type="button">Refresh</button>
       <input class="input" id="q" placeholder="Search by ID, product or text">
     </div>
@@ -107,6 +108,11 @@ function draw(){
     $('#list').innerHTML='<div class="tw"><table><thead><tr><th>Order ID</th><th>Product</th><th>Plan</th><th>Price</th><th>Date</th><th>Status</th></tr></thead><tbody>'+
       L.map(o=>`<tr><td class="mono">${esc(o.id)}</td><td>${o.items?Object.values(o.items).map(i=>esc(i.p)+(i.l?' ('+esc(i.l.e||i.l.a)+')':'')+' ×'+i.q).join('<br>'):esc(o.p)}</td><td>${o.items?'':esc(o.l?(o.l.e||o.l.a):'')}</td><td>${o.n?esc(o.n)+' DA':''}</td><td>${date(o.t)}</td><td><select class="sel os" data-id="${esc(o.id)}">${OS.map(s=>`<option${s===o.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+
       '</tbody></table></div>';
+  }else if(tab==='requests'){
+    const link=c=>{if(!c)return '';if(/@/.test(c))return `<a href="mailto:${esc(c)}">${esc(c)}</a>`;const n=c.replace(/[^\d+]/g,'').replace(/^\+/,'').replace(/^0/,'213');return /^\d{8,15}$/.test(n)?`<a href="https://wa.me/${n}" target="_blank" rel="noopener">${esc(c)}</a>`:esc(c)};
+    $('#list').innerHTML='<div class="tw"><table><thead><tr><th>ID</th><th>App wanted</th><th>Contact</th><th>Notes</th><th>Date</th><th>Status</th></tr></thead><tbody>'+
+      L.map(r=>`<tr><td class="mono">${esc(r.id)}</td><td><b>${esc(r.n)}</b></td><td>${link(r.c)}</td><td style="white-space:normal">${esc(r.m)}</td><td>${date(r.t)}</td><td><select class="sel rs" data-id="${esc(r.id)}">${['new','seen','done'].map(s=>`<option${s===r.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+
+      '</tbody></table></div>';
   }else{
     $('#list').innerHTML=L.map(t=>`<article class="tk" data-id="${esc(t.id)}">
       <div class="tkh"><b>${esc(t.id)}</b><span>${date(t.t)}</span></div>
@@ -135,6 +141,12 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{
   const s=e.target.closest('.os'); if(!s)return;
   const r=await patch('orders/'+s.dataset.id,{s:s.value});
+  if(r.status===401||r.status===403)return leave();
+  if(!r.ok)alert('Could not save the status.');
+});
+document.addEventListener('change',async e=>{
+  const s=e.target.closest('.rs'); if(!s)return;
+  const r=await patch('requests/'+s.dataset.id,{s:s.value});
   if(r.status===401||r.status===403)return leave();
   if(!r.ok)alert('Could not save the status.');
 });
