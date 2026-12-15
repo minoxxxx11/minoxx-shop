@@ -337,7 +337,7 @@ $('#f').addEventListener('submit',async e=>{
   const st=$('#fs').value.trim(); if(st!=='')o.stock=Math.max(0,Math.floor(+st)); else delete o.stock;
   const dom=$('#fd').value.trim(); if(dom)o.dom=dom; else delete o.dom;
   let id=cur?cur.id:slug(o.n); if(!cur){const b=id;let k=2;while(list.some(p=>p.id===id))id=b+'-'+k++}
-  if(await busy($('#save'),'Saving…',()=>()=>saveProduct(o,id),$('#ferr')))$('#dlg').close();
+  if(await busy($('#save'),'Saving…',()=>saveProduct(o,id),$('#ferr')))$('#dlg').close();
 });
 
 $('#rows').addEventListener('click',async e=>{
