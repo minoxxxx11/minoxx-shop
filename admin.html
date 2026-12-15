@@ -79,7 +79,7 @@ dialog h2{font:600 20px 'Space Grotesk',sans-serif;margin-bottom:18px}
 
   <div class="tw">
     <table>
-      <thead><tr><th>Product</th><th>Category</th><th>Prices</th><th>Status</th><th></th></tr></thead>
+      <thead><tr><th>Product</th><th>Category</th><th>Prices</th><th>Stock</th><th>Status</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -237,11 +237,11 @@ function render(){
   $('#status').innerHTML=ready
     ? `Changes are saved to the database instantly and reach every visitor within seconds. No download or upload needed. <b>${list.length}</b> product${list.length===1?'':'s'}.`
     : `<b>The database has no products yet.</b> Import the ${(window.MINOX_PRODUCTS||[]).length} products from products.js to start managing them here. <button class="btn sm" id="imp" type="button" style="margin-inline-start:8px">Import current products</button>`;
-  $('#rows').innerHTML=list.map((p,i)=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(catName(p.c))}</td><td>${summary(p)}</td><td>${p.published===false?'Unpublished':'Published'}${p.off?', sold out':''}</td><td class="act">
+  $('#rows').innerHTML=list.map((p,i)=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(catName(p.c))}</td><td>${summary(p)}</td><td><input class="input stk" type="number" min="0" step="1" placeholder="∞" aria-label="Stock" style="width:84px" data-sid="${esc(p.id)}" value="${p.stock==null?'':p.stock}"></td><td>${p.published===false?'Unpublished':'Published'}${p.off?', sold out':''}${p.stock===0?', out of stock':p.stock>0&&p.stock<=3?', low stock':''}</td><td class="act">
     <button class="btn sm" data-a="up" data-i="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button>
     <button class="btn sm" data-a="down" data-i="${i}" ${i<list.length-1?'':'disabled'} aria-label="Move down">↓</button>
     <button class="btn sm" data-a="edit" data-i="${i}">Edit</button>
-    <button class="btn sm" data-a="del" data-i="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No products yet.</td></tr>';
+    <button class="btn sm" data-a="del" data-i="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No products yet.</td></tr>';
 }
 
 function planRow(x){
@@ -320,7 +320,7 @@ $('#f').addEventListener('submit',async e=>{
   if(img)o.img=img; else delete o.img;
   const dom=$('#fd').value.trim(); if(dom)o.dom=dom; else delete o.dom;
   let id=cur?cur.id:slug(o.n); if(!cur){const b=id;let k=2;while(list.some(p=>p.id===id))id=b+'-'+k++}
-  if(await busy($('#save'),'Saving…',()=>saveProduct(o,id),$('#ferr')))$('#dlg').close();
+  if(await busy($('#save'),'Saving…',()=>async()=>{if(cur){const s=await dbGet('products/'+id+'/stock');if(s==null)delete o.stock;else o.stock=s}await saveProduct(o,id)},$('#ferr')))$('#dlg').close();
 });
 
 $('#rows').addEventListener('click',async e=>{
@@ -331,6 +331,14 @@ $('#rows').addEventListener('click',async e=>{
     if(a==='del'){if(confirm('Delete “'+list[i].n+'”? This cannot be undone.'))await removeProduct(list[i].id);return}
     await moveProduct(i,a==='up'?-1:1);
   }catch(x){$('#status').textContent=x.message}
+});
+
+// Stock: type the quantity left in the store; empty = not tracked (unlimited). Orders marked paid lower it automatically (support.html).
+$('#rows').addEventListener('change',async e=>{
+  const i=e.target.closest('.stk'); if(!i)return;
+  const v=i.value.trim();
+  try{await dbUpdate({['products/'+i.dataset.sid+'/stock']:v===''?null:Math.max(0,Math.floor(+v))});await load();render()}
+  catch(x){$('#status').textContent=x.message}
 });
 
 $('#status').addEventListener('click',async e=>{

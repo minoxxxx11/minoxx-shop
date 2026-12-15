@@ -146,3 +146,4 @@ footer p{color:var(--text2);max-width:320px;margin-top:14px}
 .rq .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rq .err{min-height:1.4em;color:var(--text);font-size:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.stk{color:var(--text2);font-size:13px;margin-top:-4px}.stk.low{color:#e5484d;font-weight:600}

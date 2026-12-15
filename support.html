@@ -138,11 +138,25 @@ document.addEventListener('click',async e=>{
     sv.textContent=r.ok?'Saved ✓':'Failed'; setTimeout(()=>sv.textContent='Save',1500);
   }
 });
+// Stock follows the order status: paid or delivered takes the items out of stock, anything else puts them back.
+// Only products with a stock number are touched (no number = unlimited).
+const TAKEN=['paid','delivered'];
+async function moveStock(o,sign){
+  const need={}; (o.items?Object.values(o.items):[{p:o.p,q:1}]).forEach(i=>{need[i.p]=(need[i.p]||0)+(+i.q||1)});
+  const r=await A.call('products','');
+  if(!r.ok)return alert('Status saved, but the stock could not be updated.');
+  const map={}; Object.entries(await r.json()||{}).forEach(([id,p])=>{if(need[p.n]&&typeof p.stock==='number')map['products/'+id+'/stock']=Math.max(0,p.stock+sign*need[p.n])});
+  if(!Object.keys(map).length)return;
+  map['meta/v']=Date.now();
+  if(!(await patch('',map)).ok)alert('Status saved, but the stock could not be updated.');
+}
 document.addEventListener('change',async e=>{
   const s=e.target.closest('.os'); if(!s)return;
+  const o=rows.find(x=>x.id===s.dataset.id), was=!!o&&TAKEN.includes(o.s), now=TAKEN.includes(s.value);
   const r=await patch('orders/'+s.dataset.id,{s:s.value});
   if(r.status===401||r.status===403)return leave();
-  if(!r.ok)alert('Could not save the status.');
+  if(!r.ok)return alert('Could not save the status.');
+  if(o){o.s=s.value;if(was!==now)await moveStock(o,now?-1:1)}
 });
 document.addEventListener('change',async e=>{
   const s=e.target.closest('.rs'); if(!s)return;

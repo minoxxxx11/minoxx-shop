@@ -76,7 +76,7 @@ ar:{dir:'rtl',btn:'EN',title:'MINOX — متجر المنتجات الرقمية
  cta1:'تصفّح المنتجات',cta2:'كيف يتم الطلب',
  shop:'المنتجات',shopSub:'كل المنتجات رقمية. لا شحن ولا انتظار.',search:'ابحث عن منتج',all:'الكل',
  cats:{streaming:'اشتراكات البث',ai:'أدوات وتصميم',social:'التواصل الاجتماعي',gaming:'الألعاب'},
- plan:'المدة',order:'اطلب عبر واتساب',ask:'السعر على واتساب',cur:'دج',sold:'نفد المخزون',
+ plan:'المدة',order:'اطلب عبر واتساب',ask:'السعر على واتساب',cur:'دج',sold:'نفد المخزون',left:'المتبقي في المخزون: {n}',maxStock:'المتوفر في المخزون: {n} فقط',
  empty:'لا توجد نتائج. جرّب كلمة أخرى أو اختر «الكل».',
  howT:'ثلاث خطوات وبدون تسجيل',
  steps:[['اختر المنتج','اضغط «اطلب عبر واتساب» على المنتج الذي يناسبك.'],['أرسل الطلب','تفتح محادثة واتساب جاهزة برسالة الطلب. أضف اسمك فقط.'],['ادفع واستلم','نرسل لك طرق الدفع، وبعد التأكيد يصلك المنتج.']],
@@ -97,7 +97,7 @@ en:{dir:'ltr',btn:'عربي',title:'MINOX — Digital products store',
  cta1:'Browse products',cta2:'How ordering works',
  shop:'Products',shopSub:'Everything is digital. No shipping, no waiting.',search:'Search products',all:'All',
  cats:{streaming:'Streaming',ai:'Tools and design',social:'Social media',gaming:'Gaming'},
- plan:'Duration',order:'Order on WhatsApp',ask:'Ask for price on WhatsApp',cur:'DA',sold:'Sold out',
+ plan:'Duration',order:'Order on WhatsApp',ask:'Ask for price on WhatsApp',cur:'DA',sold:'Sold out',left:'In stock: {n}',maxStock:'Only {n} in stock',
  empty:'No results. Try another word or pick “All”.',
  howT:'Three steps, no sign-up',
  steps:[['Pick a product','Tap “Order on WhatsApp” on the product you want.'],['Send the order','A WhatsApp chat opens with your order already written. Just add your name.'],['Pay and receive','We send the payment options, and the product arrives once it is confirmed.']],
@@ -118,7 +118,7 @@ fr:{dir:'ltr',title:'MINOX — Boutique de produits numériques',
  cta1:'Voir les produits',cta2:'Comment commander',
  shop:'Produits',shopSub:'Tout est numérique. Pas de livraison, pas d’attente.',search:'Rechercher un produit',all:'Tout',
  cats:{streaming:'Streaming',ai:'Outils et design',social:'Réseaux sociaux',gaming:'Jeux'},
- plan:'Durée',order:'Commander sur WhatsApp',ask:'Prix sur WhatsApp',cur:'DA',sold:'Épuisé',
+ plan:'Durée',order:'Commander sur WhatsApp',ask:'Prix sur WhatsApp',cur:'DA',sold:'Épuisé',left:'En stock\u00a0: {n}',maxStock:'Seulement {n} en stock',
  empty:'Aucun résultat. Essayez un autre mot ou choisissez «\u00a0Tout\u00a0».',
  howT:'Trois étapes, sans inscription',
  steps:[['Choisissez un produit','Appuyez sur «\u00a0Commander sur WhatsApp\u00a0» sur le produit voulu.'],['Envoyez la commande','Une discussion WhatsApp s’ouvre avec votre commande déjà rédigée. Ajoutez simplement votre nom.'],['Payez et recevez','Nous vous envoyons les moyens de paiement, puis le produit arrive après confirmation.']],
@@ -202,14 +202,15 @@ function grid(){
   const L=P.filter(p=>(cat==='all'||p.c===cat)&&p.n.toLowerCase().includes(s));
   $('#empty').hidden=L.length>0||loading;
   $('#grid').innerHTML=L.map(p=>{
-    const i=P.indexOf(p);
+    const i=P.indexOf(p), out=p.off||(p.stock!=null&&p.stock<=0);
+    const stk=p.stock>0?`<p class="stk${p.stock<=3?' low':''}">${t.left.replace('{n}',p.stock)}</p>`:'';
     const has=p.plans&&p.plans.length;
     const nt=p.note?(p.note[lang]||p.note.e||p.note.a):'';
     const sel=has?`<select class="sel" aria-label="${t.plan}">${p.plans.map((x,j)=>`<option value="${j}">${esc(lbl(x))}</option>`).join('')}</select>`:'';
     const ini=p.n.slice(0,2).toUpperCase();
     const ph=(p.img||p.dom)?`<img src="${esc(p.img||fav(p.dom))}" class="${p.img?'':'ico'}" data-d="${esc(p.dom||'')}" data-s="${p.img?'':'1'}" data-t="${esc(ini)}" alt="" loading="lazy" onerror="imgErr(this)">`:esc(ini);
-    const btn=p.off?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.addCart}</button>`;
-    return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${esc(catName(p.c))}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
+    const btn=out?`<button class="btn" type="button" disabled>${t.sold}</button>`:`<button class="btn solid" type="button">${t.addCart}</button>`;
+    return `<article class="card" data-i="${i}"><div class="ph" aria-hidden="true">${ph}</div><div class="cb"><small>${esc(catName(p.c))}</small><h3>${esc(p.n)}</h3>${nt?`<p class="nt">${esc(nt)}</p>`:''}${sel}${stk}<div class="pr">${has?money(p.plans[0].p):(p.price?money(p.price):t.ask)}</div>${btn}</div></article>`;
   }).join('');
 }
 
@@ -258,6 +259,7 @@ function paintCount(){const n=cart.reduce((a,l)=>a+l.q,0),e=$('#cartCount');e.te
 let toastTimer;
 function toast(m,withCart){const e=$('#toast');e.innerHTML=esc(m)+(withCart===false?'':` <button type="button" class="lnk" data-copen>${T[lang].cartT}</button>`);e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{e.hidden=true},2600)}
 function addToCart(p,x){
+  if(p.stock!=null&&cart.filter(l=>l.n===p.n).reduce((s,l)=>s+l.q,0)>=p.stock)return toast(T[lang].maxStock.replace('{n}',p.stock));
   const key=p.n+'|'+(x?(x.e||x.a):''), line=cart.find(l=>l.k===key);
   if(line){if(line.q<MAXQ)line.q++}
   else cart.push({k:key,n:p.n,l:x?{a:x.a,e:x.e,f:x.f}:null,u:x?x.p:(p.price||null),q:1});
@@ -265,10 +267,11 @@ function addToCart(p,x){
 }
 // keep prices in line with the live catalog and drop products that are sold out or gone; returns how many were removed
 function syncCart(){
-  const before=cart.length;
+  const before=cart.length, rem={};
   cart=cart.filter(l=>{
     const p=P.find(x=>x.n===l.n); if(!p)return !P.length;          // keep everything while the catalog is still loading
     if(p.off)return false;
+    if(p.stock!=null){const r=rem[p.n]!=null?rem[p.n]:p.stock;if(r<=0)return false;l.q=Math.min(l.q,r);rem[p.n]=r-l.q}   // stock is shared by all plans of a product
     const pl=l.l&&p.plans?p.plans.find(x=>(x.e||x.a)===(l.l.e||l.l.a)):null;
     if(l.l&&!pl)return false;
     l.u=pl?pl.p:(p.price||null); return true;
@@ -317,7 +320,7 @@ document.addEventListener('click',e=>{
   if(g('#cartBtn')||g('[data-copen]'))return openCart();
   if(g('[data-cx]')||g('#cscrim'))return closeCart();
   let el;
-  if((el=g('[data-cq]'))){const l=cart[+el.dataset.cq],n=l.q+ +el.dataset.d;if(n>=1&&n<=MAXQ)l.q=n;saveCart();paintCount();return paintCart()}
+  if((el=g('[data-cq]'))){const l=cart[+el.dataset.cq],n=l.q+ +el.dataset.d,sp=P.find(x=>x.n===l.n),room=sp&&sp.stock!=null?sp.stock-cart.filter(c=>c.n===l.n).reduce((s,c)=>s+c.q,0):1/0;if(n>=1&&n<=MAXQ&&(+el.dataset.d<0||room>0))l.q=n;saveCart();paintCount();return paintCart()}
   if((el=g('[data-crm]'))){cart.splice(+el.dataset.crm,1);saveCart();paintCount();return paintDrawer()}
   if(g('[data-cclr]')){cart=[];saveCart();paintCount();return paintCart()}
   if(g('[data-cgo]'))return checkout();
