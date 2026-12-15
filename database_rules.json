@@ -61,7 +61,7 @@
           ".validate": "newData.isNumber() && newData.val() >= 0"
         },
         "stock": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+          ".validate": "newData.isNumber() && newData.val() >= 0"
         },
         "img": {
           ".validate": "newData.isString() && newData.val().length <= 250000"
