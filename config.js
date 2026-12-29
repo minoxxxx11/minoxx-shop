@@ -11,8 +11,8 @@ window.MINOX_CFG={
  // Your social pages: paste the full links (https://…). An icon appears in the footer of every page
  // only when its link is filled in.
  social:{
-  instagram:'https://www.instagram.com/minoxx.shop',
-  facebook:'https://www.facebook.com/share/1Fo2jQb8Ys/'
+  instagram:'https://www.instagram.com/minoxly.store',
+  facebook:'https://www.facebook.com/share/1A8hrfUjEh/'
  },
  // The rest of your Firebase web config, kept here for reference (not used by the REST code).
  firebaseConfig:{
