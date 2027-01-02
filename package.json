@@ -1,0 +1,14 @@
+{
+  "name": "minox-shop",
+  "version": "1.0.0",
+  "description": "MINOX - Digital products store",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Development server not configured for static site'",
+    "build": "echo 'No build step required for static site'",
+    "lint": "echo 'Linting not configured'"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
